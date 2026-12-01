@@ -86,7 +86,7 @@ The panel combines NPB, KBO and MLB player seasons from 1993 through 2025, with 
 
 A complete target window means that enough calendar time has passed since the move. A usable target means the outcome could be measured. Passing one check does not imply passing the other.
 
-All performance data come from 1point02.jp, used with permission for non commercial research. No raw or player-level data are included in this repository. See [DATA.md](DATA.md).
+All performance data come from [1point02.jp](https://1point02.jp/), used with permission for non commercial research. No raw or player-level data are included in this repository. See [DATA.md](DATA.md).
 
 ## How results were judged
 
@@ -385,7 +385,7 @@ The analysis uses player statistics from 1point02.jp under a permission limited 
 
 ## Data, rights and acknowledgments
 
-1point02.jp, used with permission for non commercial research. Raw data are not included.
+[1point02.jp](https://1point02.jp/), used with permission for non commercial research. Raw data are not included.
 
 Copyright 2026 Dowon Kim. All rights reserved. No license is granted to reuse the code or documents. Independent student research. Not affiliated with any club or agency.
 

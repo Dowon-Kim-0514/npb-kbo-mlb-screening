@@ -1,6 +1,6 @@
 # Data access and credit
 
-1point02.jp, used with permission for non commercial research.
+[1point02.jp](https://1point02.jp/), used with permission for non commercial research.
 
 No source exports, player-level processed inputs, or served data files are included. Providers and contract sources have separate access and reuse terms. Obtain your own permission to use the provider data.
 
