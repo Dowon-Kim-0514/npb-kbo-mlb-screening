@@ -1,0 +1,3313 @@
+{
+  "data_credit": "1point02.jp, used with permission for non commercial research.",
+  "step0_inputs": [
+    "outputs/final_facts_20261130/final_facts.json",
+    "outputs/final_facts_20261130/final_facts_check.csv"
+  ],
+  "integrity": {
+    "files_matched_before_after": 1080,
+    "manifest_sha256": "6954316bd05651d7df98b25d76d0d5f41809c877816d417c8d56e27907767414",
+    "prior_path_inventory_unchanged": true,
+    "initial_offloaded_matching_earlier_manifest": 0,
+    "prior_files_without_before_after_or_earlier_hash_proof": 851,
+    "changed_prior_files": 0,
+    "new_prior_paths": 0,
+    "changed_cited_sources": 0,
+    "step0_input_sha256": {
+      "final_facts.json": "a6d5329ea7d5c8d9463a5bdc92aba2e832e49238c6312d61b2638eb9e2b19887",
+      "final_facts_check.csv": "66a09d64918f1a4d5b9f954b926648622edac15218e00567f384ff65324b7ead"
+    }
+  },
+  "project_scan": {
+    "scanned": 1835,
+    "binary": 14,
+    "cloud read timed out": 1701,
+    "binary_suffix_skipped": 500
+  },
+  "facts": {
+    "source_files_in_integration_inventory": {
+      "value": 1274,
+      "unit": "CSV files",
+      "source": [
+        "analysis_work/current_source_inventory.json",
+        "Data_cleaning(integration)/_source_schema_inventory.csv",
+        "outputs/linkedin_week2/poster_spec.md"
+      ],
+      "check": "Counted distinct source_file entries and matched the independent inventory count. The poster repeats a different count.",
+      "status": "VERIFIED",
+      "note": "Use player_season_rows for a general description of data scale.",
+      "resolution": "Owner accepted the recorded count with its inventory scope.",
+      "scope_label": "CSV files in the integration inventory",
+      "display_rule": "Methods sections of the report and GitHub README only. Always use the exact scope label.",
+      "public_ok": true
+    },
+    "historical_938_file_manifest": {
+      "value": null,
+      "unit": "source file inventory",
+      "source": [
+        "analysis_work/current_source_inventory.json",
+        "Data_cleaning(integration)/_source_schema_inventory.csv",
+        "outputs/linkedin_week2/poster_spec.md"
+      ],
+      "check": "Compared the collection headline with the two machine-readable inventories.",
+      "status": "RETIRED",
+      "note": "No matching inventory or explicit inclusion filter substantiates the poster's file count.",
+      "resolution": "No inventory supports the historical count. Use player_season_rows to describe data scale.",
+      "public_ok": false
+    },
+    "player_season_rows": {
+      "value": 85438,
+      "unit": "integrated role-season rows",
+      "source": [
+        "outputs/npb_kbo_to_mlb_mapping_20260805/summary_metrics.json"
+      ],
+      "check": "Summed rows_loaded for the three league panels.",
+      "status": "VERIFIED",
+      "expected": "85,000+",
+      "display": "85,000+ player seasons",
+      "note": "Role-season rows are counted. A two-way player can appear in both batting and pitching.",
+      "public_ok": true
+    },
+    "league_coverage": {
+      "value": [
+        "KBO",
+        "MLB",
+        "NPB"
+      ],
+      "unit": "league codes",
+      "source": [
+        "outputs/npb_kbo_to_mlb_mapping_20260805/summary_metrics.json"
+      ],
+      "check": "Read league values from the integrated input inventory.",
+      "status": "VERIFIED",
+      "expected": [
+        "KBO",
+        "MLB",
+        "NPB"
+      ],
+      "public_ok": true
+    },
+    "season_range": {
+      "value": [
+        1993,
+        2025
+      ],
+      "unit": "overall season bounds",
+      "source": [
+        "outputs/npb_kbo_to_mlb_mapping_20260805/summary_metrics.json"
+      ],
+      "check": "Read minimum and maximum seasons across leagues.",
+      "status": "VERIFIED",
+      "expected": [
+        1993,
+        2025
+      ],
+      "note": "Overall range. League-level coverage varies.",
+      "public_ok": true
+    },
+    "confirmed_transfers": {
+      "value": 118,
+      "unit": "players",
+      "source": [
+        "outputs/npb_kbo_to_mlb_mapping_20260805/summary_metrics.json"
+      ],
+      "check": "Read confirmed_unique_players and cross-checked the league breakdown.",
+      "status": "VERIFIED",
+      "expected": 118,
+      "public_ok": true
+    },
+    "domestically_developed": {
+      "value": 89,
+      "unit": "players",
+      "source": [
+        "outputs/npb_kbo_to_mlb_mapping_20260805/summary_metrics.json"
+      ],
+      "check": "Summed domestic_developed across NPB and KBO.",
+      "status": "VERIFIED",
+      "expected": 89,
+      "public_ok": true
+    },
+    "training_sample": {
+      "value": 76,
+      "unit": "players",
+      "source": [
+        "outputs/Model_4(acquisition_opportunity_v4)/historical_76_model_input_v4.csv"
+      ],
+      "check": "Counted historical training rows.",
+      "status": "VERIFIED",
+      "expected": 76,
+      "public_ok": true
+    },
+    "training_sample_by_league": {
+      "value": {
+        "KBO": 10,
+        "NPB": 66
+      },
+      "unit": "players",
+      "source": [
+        "outputs/Model_4(acquisition_opportunity_v4)/historical_76_model_input_v4.csv"
+      ],
+      "check": "Grouped all training rows by source_league.",
+      "status": "VERIFIED",
+      "expected": {
+        "NPB": 66,
+        "KBO": 10
+      },
+      "public_ok": true
+    },
+    "complete_three_year_windows": {
+      "value": 68,
+      "unit": "players",
+      "source": [
+        "outputs/Model_4(acquisition_opportunity_v4)/historical_76_model_input_v4.csv"
+      ],
+      "check": "Counted true target_window_complete flags.",
+      "status": "VERIFIED",
+      "expected": 68,
+      "public_ok": true
+    },
+    "usable_training_by_role": {
+      "value": {
+        "batting": 22,
+        "pitching": 46
+      },
+      "unit": "players",
+      "source": [
+        "outputs/Model_4(acquisition_opportunity_v4)/historical_76_model_input_v4.csv"
+      ],
+      "check": "Counted completed windows with a nonblank cumulative WAR target by source role.",
+      "status": "VERIFIED",
+      "expected": {
+        "batting": 22,
+        "pitching": 46
+      },
+      "note": "A complete target window means enough calendar time elapsed. It does not imply appearances in every season.",
+      "public_ok": true
+    },
+    "domestic_tier_award_agreement": {
+      "value": [
+        63,
+        64
+      ],
+      "unit": "matched cases / award cases",
+      "source": [
+        "outputs/category_weighting_research_20261003/award_case_details.csv"
+      ],
+      "check": "Counted agreement flags for original equal-weight case rows.",
+      "status": "VERIFIED",
+      "expected": [
+        63,
+        64
+      ],
+      "classification": "EVIDENCE",
+      "public_ok": true
+    },
+    "domestic_tier_award_agreement_percent": {
+      "value": 98.4375,
+      "unit": "percent",
+      "source": [
+        "outputs/category_weighting_research_20261003/award_case_details.csv"
+      ],
+      "check": "Divided matched cases by all award cases.",
+      "status": "VERIFIED",
+      "expected": "98.4",
+      "display": "98.4",
+      "classification": "EVIDENCE",
+      "public_ok": true
+    },
+    "domestic_tier_award_mismatch": {
+      "value": [
+        {
+          "league": "KBO",
+          "season": 2023
+        }
+      ],
+      "unit": "league and season",
+      "source": [
+        "outputs/category_weighting_research_20261003/award_case_details.csv"
+      ],
+      "check": "Read every nonmatching case in the equal-weight benchmark.",
+      "status": "VERIFIED",
+      "expected": [
+        {
+          "league": "KBO",
+          "season": 2023
+        }
+      ],
+      "classification": "EVIDENCE",
+      "public_ok": true
+    },
+    "translation_targets_retaining_baseline": {
+      "value": 4,
+      "unit": "targets",
+      "source": [
+        "outputs/Model_1(translation_v3_full_age)/final_model_selection_v3.csv"
+      ],
+      "check": "Checked baseline_retained and the one-standard-error selection rule for each target.",
+      "status": "VERIFIED",
+      "expected": 4,
+      "note": "Baseline is the simple single-feature translation model in this experiment. It differs from the constant median in the later audit.",
+      "public_ok": true
+    },
+    "quadratic_age_hitter_baseline_mae": {
+      "value": 3.058999524898603,
+      "unit": "cumulative WAR MAE",
+      "source": [
+        "outputs/Model_1(translation_v3_full_age)/v2_vs_v3_comparison.csv"
+      ],
+      "check": "Selected the hitter cumulative WAR target and read the recorded metric.",
+      "status": "VERIFIED",
+      "expected": "3.059",
+      "display": "3.059",
+      "public_ok": true
+    },
+    "quadratic_age_hitter_selected_mae": {
+      "value": 2.4241257158923797,
+      "unit": "cumulative WAR MAE",
+      "source": [
+        "outputs/Model_1(translation_v3_full_age)/v2_vs_v3_comparison.csv"
+      ],
+      "check": "Selected the hitter cumulative WAR target and read the recorded metric.",
+      "status": "VERIFIED",
+      "expected": "2.424",
+      "display": "2.424",
+      "public_ok": true
+    },
+    "quadratic_age_hitter_baseline_r_squared": {
+      "value": 0.1661062336351531,
+      "unit": "R squared",
+      "source": [
+        "outputs/Model_1(translation_v2_full_search)/translation_model_v2_full_comparison.csv"
+      ],
+      "check": "Selected the hitter cumulative WAR target and read the recorded metric.",
+      "status": "VERIFIED",
+      "expected": "0.166",
+      "display": "0.166",
+      "public_ok": true
+    },
+    "quadratic_age_hitter_selected_r_squared": {
+      "value": 0.4517965993445126,
+      "unit": "R squared",
+      "source": [
+        "outputs/Model_1(translation_v3_full_age)/v2_vs_v3_comparison.csv"
+      ],
+      "check": "Selected the hitter cumulative WAR target and read the recorded metric.",
+      "status": "VERIFIED",
+      "expected": "0.452",
+      "display": "0.452",
+      "public_ok": true
+    },
+    "full_age_hitter_selected_mae": {
+      "value": 3.058999524898603,
+      "unit": "cumulative WAR MAE",
+      "source": [
+        "outputs/Model_1(translation_v3_full_age)/v2_vs_v3_comparison.csv"
+      ],
+      "check": "Selected the hitter cumulative WAR target and read the recorded metric.",
+      "status": "VERIFIED",
+      "expected": "3.059",
+      "display": "3.059",
+      "public_ok": true
+    },
+    "translation_recovered_age_count": {
+      "value": 76,
+      "unit": "players with observed age",
+      "source": [
+        "outputs/Model_1(translation_v3_full_age)/age_coverage_validation_v3.csv"
+      ],
+      "check": "Counted nonblank actual ages in the full-age audit.",
+      "status": "VERIFIED",
+      "expected": 76,
+      "public_ok": true
+    },
+    "quadratic_age_gain_reproduced": {
+      "value": false,
+      "unit": "boolean",
+      "source": [
+        "outputs/Model_1(translation_v3_full_age)/v2_vs_v3_comparison.csv"
+      ],
+      "check": "Compared the original quadratic configuration with the baseline retained after full age recovery.",
+      "status": "VERIFIED",
+      "expected": false,
+      "note": "The original gain did not survive selection. Some alternatives achieved small raw improvements without passing the one-standard-error rule.",
+      "public_ok": true
+    },
+    "translation_recheck_batting_recipe_mae": {
+      "value": 4.5184191274274355,
+      "unit": "cumulative WAR MAE",
+      "source": [
+        "outputs/model_generalization_audit_20260913/validation_results.json"
+      ],
+      "check": "Read random_nested existing_war_recipe_nested result across 22 unique players.",
+      "status": "VERIFIED",
+      "expected": "4.518",
+      "display": "4.518",
+      "public_ok": true
+    },
+    "translation_recheck_batting_median_mae": {
+      "value": 3.8969907142055646,
+      "unit": "cumulative WAR MAE",
+      "source": [
+        "outputs/model_generalization_audit_20260913/validation_results.json"
+      ],
+      "check": "Read random_nested median_baseline result across 22 unique players.",
+      "status": "VERIFIED",
+      "expected": "3.897",
+      "display": "3.897",
+      "public_ok": true
+    },
+    "translation_recheck_pitching_recipe_mae": {
+      "value": 3.1156288131944243,
+      "unit": "cumulative WAR MAE",
+      "source": [
+        "outputs/model_generalization_audit_20260913/validation_results.json"
+      ],
+      "check": "Read time existing_war_recipe_nested result across 27 unique players.",
+      "status": "VERIFIED",
+      "expected": "3.116",
+      "display": "3.116",
+      "public_ok": true
+    },
+    "translation_recheck_pitching_median_mae": {
+      "value": 3.1504930532084674,
+      "unit": "cumulative WAR MAE",
+      "source": [
+        "outputs/model_generalization_audit_20260913/validation_results.json"
+      ],
+      "check": "Read time median_baseline result across 27 unique players.",
+      "status": "VERIFIED",
+      "expected": "3.150",
+      "display": "3.150",
+      "public_ok": true
+    },
+    "translation_baseline_conclusion": {
+      "value": "Complex models did not establish a dependable improvement. The existing pitcher recipe had a slightly lower time-ordered MAE than the constant median.",
+      "unit": "qualified research result",
+      "source": [
+        "outputs/Model_1(translation_v3_full_age)/final_model_selection_v3.csv",
+        "outputs/model_generalization_audit_20260913/validation_results.json",
+        "outputs/model_generalization_audit_20260913/DECISION.md"
+      ],
+      "check": "Compared the retained models with the simple baselines under their respective validation designs.",
+      "status": "VERIFIED",
+      "public_ok": true
+    },
+    "aging_curve_method": {
+      "value": {
+        "league": "MLB",
+        "model": "player_FE",
+        "shape": "shared"
+      },
+      "unit": "selected method",
+      "source": [
+        "outputs/aging_curve_research_20261002/selection.json",
+        "outputs/aging_curve_research_20261002/method_comparison.csv"
+      ],
+      "check": "Joined selection to its fitted method row.",
+      "status": "VERIFIED",
+      "expected": {
+        "league": "MLB",
+        "model": "player_FE",
+        "shape": "shared"
+      },
+      "classification": "EVIDENCE",
+      "public_ok": true
+    },
+    "aging_curve_peak": {
+      "value": 26,
+      "unit": "age in years",
+      "source": [
+        "outputs/aging_curve_research_20261002/method_comparison.csv"
+      ],
+      "check": "Read peak_age on the selected shared MLB player fixed-effect curve.",
+      "status": "VERIFIED",
+      "expected": 26,
+      "classification": "EVIDENCE",
+      "public_ok": true
+    },
+    "aging_old_29_to_30_drop": {
+      "value": 8.88888888889,
+      "unit": "relative percent decline",
+      "source": [
+        "outputs/aging_curve_research_20261002/age_coefficient_old_vs_new.csv"
+      ],
+      "check": "Read magnitude of the adjacent percentage change at age 30, relative to age 29.",
+      "status": "VERIFIED",
+      "expected": "8.89",
+      "display": "8.89",
+      "classification": "POLICY",
+      "public_ok": true
+    },
+    "aging_new_29_to_30_drop": {
+      "value": 1.1356360587,
+      "unit": "relative percent decline",
+      "source": [
+        "outputs/aging_curve_research_20261002/age_coefficient_old_vs_new.csv"
+      ],
+      "check": "Read magnitude of the adjacent percentage change at age 30, relative to age 29.",
+      "status": "VERIFIED",
+      "expected": "1.14",
+      "display": "1.14",
+      "classification": "EVIDENCE",
+      "public_ok": true
+    },
+    "aging_resolved_pairs": {
+      "value": [
+        81,
+        83
+      ],
+      "unit": "resolved / selected pairs",
+      "source": [
+        "outputs/aging_curve_research_20261002/inversion_resolution_83pairs.csv"
+      ],
+      "check": "Counted resolved flags across the selected aging study pairs.",
+      "status": "VERIFIED",
+      "expected": [
+        81,
+        83
+      ],
+      "classification": "EVIDENCE",
+      "public_ok": true
+    },
+    "aging_only_okamoto_ranks": {
+      "value": [
+        27,
+        3
+      ],
+      "unit": "rank before and after",
+      "source": [
+        "outputs/aging_curve_research_20261002/ranking_change_707.csv"
+      ],
+      "check": "Read the same player's rank on either side of the age-only counterfactual.",
+      "status": "VERIFIED",
+      "expected": [
+        27,
+        3
+      ],
+      "classification": "EVIDENCE",
+      "public_ok": true
+    },
+    "three_year_recency_weights": {
+      "value": [
+        43.243243243200006,
+        32.4324324324,
+        24.3243243243
+      ],
+      "unit": "percent newest to oldest",
+      "source": [
+        "outputs/window_career_research_20261009/window_weight_alternatives.csv"
+      ],
+      "check": "Checked all selected rows share the same newest-to-oldest weights.",
+      "status": "VERIFIED",
+      "expected": [
+        "43.24",
+        "32.43",
+        "24.32"
+      ],
+      "display": [
+        "43.24",
+        "32.43",
+        "24.32"
+      ],
+      "classification": "POLICY",
+      "public_ok": true
+    },
+    "three_year_exposure_and_shrink": {
+      "value": [
+        "exposure",
+        "shrink"
+      ],
+      "unit": "weighting and missing-history policy",
+      "source": [
+        "outputs/window_career_research_20261009/window_selection.json",
+        "release_20261103/release_notes.md"
+      ],
+      "check": "Checked the selected exposure and shrink design against release methodology.",
+      "status": "VERIFIED",
+      "expected": [
+        "exposure",
+        "shrink"
+      ],
+      "classification": "POLICY",
+      "public_ok": true
+    },
+    "okamoto_2025_window_share": {
+      "value": 27.0654119277,
+      "unit": "percent",
+      "source": [
+        "outputs/window_career_research_20261009/okamoto_tatsumi_season_contributions.csv"
+      ],
+      "check": "Read the exposure-adjusted season contribution.",
+      "status": "VERIFIED",
+      "expected": "27.07",
+      "display": "27.07",
+      "classification": "POLICY",
+      "public_ok": true
+    },
+    "inversion_fixed_pair_universe": {
+      "value": 3550,
+      "unit": "pairs",
+      "source": [
+        "outputs/inversion_test_redesign_20261011/pair_universe.csv"
+      ],
+      "check": "Counted rows with the primary-universe eligibility flag.",
+      "status": "VERIFIED",
+      "expected": 3550,
+      "public_ok": true
+    },
+    "time_aligned_inversion_rate_three_year_only": {
+      "value": 10.253521126799999,
+      "unit": "percent of fixed primary pairs",
+      "source": [
+        "outputs/inversion_test_redesign_20261011/pooled_inversion_rates.csv"
+      ],
+      "check": "Read X2 pooled rate on the fixed universe, before combining with the released running policy.",
+      "status": "VERIFIED",
+      "expected": "10.25",
+      "display": "10.25",
+      "classification": "EVIDENCE",
+      "public_ok": true
+    },
+    "time_aligned_inversion_rate_incumbent": {
+      "value": 12.4788732394,
+      "unit": "percent of fixed primary pairs",
+      "source": [
+        "outputs/inversion_test_redesign_20261011/pooled_inversion_rates.csv"
+      ],
+      "check": "Read X2 pooled rate on the fixed universe, before combining with the released running policy.",
+      "status": "VERIFIED",
+      "expected": "12.48",
+      "display": "12.48",
+      "classification": "EVIDENCE",
+      "public_ok": true
+    },
+    "single_season_x2_rank": {
+      "value": [
+        8,
+        8
+      ],
+      "unit": "rank / structures",
+      "source": [
+        "outputs/inversion_test_redesign_20261011/pooled_inversion_rates.csv"
+      ],
+      "check": "Read the incumbent X2 rank and counted X2 variants.",
+      "status": "VERIFIED",
+      "expected": [
+        8,
+        8
+      ],
+      "classification": "EVIDENCE",
+      "public_ok": true
+    },
+    "pitcher_window_delta_ap": {
+      "value": -0.044579,
+      "unit": "average precision difference",
+      "source": [
+        "release_20261103/release_validation.csv"
+      ],
+      "check": "Parsed the saved paired bootstrap test delta.",
+      "status": "VERIFIED",
+      "expected": "-0.045",
+      "display": "-0.045",
+      "public_ok": true
+    },
+    "pitcher_window_paired_ap_interval": {
+      "value": [
+        -0.178417,
+        0.070915
+      ],
+      "unit": "paired bootstrap 95% interval in AP",
+      "source": [
+        "release_20261103/release_validation.csv"
+      ],
+      "check": "Parsed the saved lower and upper bootstrap endpoints.",
+      "status": "VERIFIED",
+      "expected": [
+        "-0.178",
+        "+0.071"
+      ],
+      "display": [
+        "-0.178",
+        "+0.071"
+      ],
+      "interval_includes_zero": true,
+      "public_ok": true
+    },
+    "pitcher_ap_single": {
+      "value": 0.709179901233,
+      "unit": "average precision",
+      "source": [
+        "outputs/baserunning_separation_20261013/predictive_evaluation_by_variant.csv"
+      ],
+      "check": "Read the saved S3 evaluation AP for this window.",
+      "status": "VERIFIED",
+      "expected": "0.709",
+      "display": "0.709",
+      "public_ok": true
+    },
+    "pitcher_ap_three_year": {
+      "value": 0.664601006386,
+      "unit": "average precision",
+      "source": [
+        "outputs/baserunning_separation_20261013/predictive_evaluation_by_variant.csv"
+      ],
+      "check": "Read the saved S3 evaluation AP for this window.",
+      "status": "VERIFIED",
+      "expected": "0.665",
+      "display": "0.665",
+      "public_ok": true
+    },
+    "screen_evaluation_transfer_samples": {
+      "value": {
+        "batting": 5,
+        "pitching": 11
+      },
+      "unit": "transferred players",
+      "source": [
+        "outputs/baserunning_separation_20261013/predictive_evaluation_by_variant.csv"
+      ],
+      "check": "Read transferred counts in the held-out S3 comparison.",
+      "status": "VERIFIED",
+      "expected": {
+        "batting": 5,
+        "pitching": 11
+      },
+      "public_ok": true
+    },
+    "baserunning_equalization": {
+      "value": [
+        146,
+        226
+      ],
+      "unit": "resolved / flagged batting pairs",
+      "source": [
+        "outputs/inversion_test_redesign_20261011/baserunning_decisiveness.csv"
+      ],
+      "check": "Read the time-aligned counterfactual on the three-year-only score.",
+      "status": "VERIFIED",
+      "expected": [
+        146,
+        226
+      ],
+      "classification": "EVIDENCE",
+      "public_ok": true
+    },
+    "baserunning_equalization_percent": {
+      "value": 64.60176991150442,
+      "unit": "percent",
+      "source": [
+        "outputs/inversion_test_redesign_20261011/baserunning_decisiveness.csv"
+      ],
+      "check": "Divided decisive cases by flagged cases.",
+      "status": "VERIFIED",
+      "expected": "64.6",
+      "display": "64.6",
+      "classification": "EVIDENCE",
+      "public_ok": true
+    },
+    "batting_screen_variant_intervals_all_include_zero": {
+      "value": true,
+      "unit": "boolean",
+      "source": [
+        "outputs/baserunning_separation_20261013/paired_predictive_uncertainty.csv"
+      ],
+      "check": "Checked both windows and all non-incumbent batting screen variants against their incumbent.",
+      "status": "VERIFIED",
+      "expected": true,
+      "note": "Scope is the batting S1 to S3 comparisons. These intervals do not establish equivalence or apply to every pitcher-only alternative.",
+      "public_ok": true
+    },
+    "all_reported_ap_comparison_intervals_include_zero": {
+      "value": true,
+      "unit": "boolean",
+      "source": [
+        "outputs/baserunning_separation_20261013/paired_predictive_uncertainty.csv"
+      ],
+      "check": "Checked every saved within-window AP-difference interval, including the pitcher-only alternatives for which intervals were reported.",
+      "status": "VERIFIED",
+      "expected": true,
+      "public_ok": true
+    },
+    "released_baserunning_rule": {
+      "value": "Hitter acquisition screening penalizes running below the comparison-group median and adds zero credit above it.",
+      "unit": "screen rule",
+      "source": [
+        "release_20261103/checkout/release-static/methodology.txt"
+      ],
+      "check": "Checked the released POLICY line for its hitter-only median rule.",
+      "status": "VERIFIED",
+      "classification": "POLICY",
+      "public_ok": true
+    },
+    "s3_approval_recorded": {
+      "value": "Approved for release",
+      "unit": "recorded decision",
+      "source": [
+        "release_20261103/release_notes.md"
+      ],
+      "check": "Located the approval statement on the running-policy line of the release notes.",
+      "status": "VERIFIED",
+      "classification": "POLICY",
+      "public_ok": true
+    },
+    "three_year_window_request_provenance": {
+      "value": "Requested in practitioner feedback dated 2026-10-08: a multi year window of about three seasons, most recent season weighted most heavily.",
+      "unit": "original request provenance",
+      "source": [
+        "owner's correspondence, not stored in the project folder"
+      ],
+      "check": "Applied the owner's resolution. No independently archived correspondence was supplied.",
+      "status": "OWNER_ATTESTED",
+      "classification": "POLICY",
+      "note": "The attestation does not validate the policy's predictive performance.",
+      "resolution": "Owner supplied the date and content of the request. This record is based on the owner's attestation.",
+      "public_wording": "Practitioners who evaluate players for a living requested a multi year window of about three seasons, with the most recent season weighted most heavily.",
+      "public_ok": true,
+      "public_use": "Quote public_wording. Keep the source description in the fact record."
+    },
+    "screen_contract_inputs_separate": {
+      "value": true,
+      "unit": "boolean",
+      "source": [
+        "outputs/baserunning_separation_20261013/input_independence_proof.csv"
+      ],
+      "check": "Compared before and after hashes for every variant that changed screen scores.",
+      "status": "VERIFIED",
+      "expected": true,
+      "classification": "EVIDENCE",
+      "public_ok": true
+    },
+    "negative_control_detected_contamination": {
+      "value": true,
+      "unit": "boolean",
+      "source": [
+        "outputs/baserunning_separation_20261013/input_independence_proof.csv"
+      ],
+      "check": "Checked that the deliberate shared-input contamination changed the saved digest.",
+      "status": "VERIFIED",
+      "expected": true,
+      "classification": "EVIDENCE",
+      "public_ok": true
+    },
+    "total_guarantee_holdout_size": {
+      "value": 21,
+      "unit": "contracts",
+      "source": [
+        "outputs/split_acquisition_contract_research_20261005/contract_model_vs_baseline.csv"
+      ],
+      "check": "Read selected model and median time-ordered holdout rows.",
+      "status": "VERIFIED",
+      "expected": 21,
+      "public_ok": true
+    },
+    "total_guarantee_model_log_mae": {
+      "value": 0.962418997485,
+      "unit": "log absolute error",
+      "source": [
+        "outputs/split_acquisition_contract_research_20261005/contract_model_vs_baseline.csv"
+      ],
+      "check": "Read the matching time-ordered row.",
+      "status": "VERIFIED",
+      "expected": "0.962",
+      "display": "0.962",
+      "public_ok": true
+    },
+    "total_guarantee_median_log_mae": {
+      "value": 1.14530714252,
+      "unit": "log absolute error",
+      "source": [
+        "outputs/split_acquisition_contract_research_20261005/contract_model_vs_baseline.csv"
+      ],
+      "check": "Read the matching time-ordered row.",
+      "status": "VERIFIED",
+      "expected": "1.145",
+      "display": "1.145",
+      "public_ok": true
+    },
+    "total_guarantee_log_mae_difference_interval": {
+      "value": [
+        -0.415853458856,
+        0.0439637236612
+      ],
+      "unit": "paired bootstrap 95% interval",
+      "source": [
+        "outputs/split_acquisition_contract_research_20261005/baseline_paired_uncertainty.csv"
+      ],
+      "check": "Read paired model-minus-median bounds.",
+      "status": "VERIFIED",
+      "interval_includes_zero": true,
+      "public_ok": true
+    },
+    "total_guarantee_log_interval_includes_zero": {
+      "value": true,
+      "unit": "boolean",
+      "source": [
+        "outputs/split_acquisition_contract_research_20261005/baseline_paired_uncertainty.csv"
+      ],
+      "check": "Checked inclusion of zero in the paired log-error interval.",
+      "status": "VERIFIED",
+      "expected": true,
+      "public_ok": true
+    },
+    "total_guarantee_median_dollar_errors": {
+      "value": [
+        10893088.8082,
+        8522009.00633
+      ],
+      "unit": "2025 USD model, median baseline",
+      "source": [
+        "outputs/split_acquisition_contract_research_20261005/contract_model_vs_baseline.csv"
+      ],
+      "check": "Read dollar_median_ae in identical holdout rows.",
+      "status": "VERIFIED",
+      "public_ok": true
+    },
+    "total_guarantee_median_dollar_error_worse": {
+      "value": true,
+      "unit": "boolean",
+      "source": [
+        "outputs/split_acquisition_contract_research_20261005/contract_model_vs_baseline.csv"
+      ],
+      "check": "Compared model versus constant-median median absolute dollar error.",
+      "status": "VERIFIED",
+      "expected": true,
+      "public_ok": true
+    },
+    "total_guarantee_interval_relative_width": {
+      "value": 4.53306589318,
+      "unit": "median width divided by point estimate at nominal 80% coverage",
+      "source": [
+        "outputs/split_acquisition_contract_research_20261005/interval_coverage_measured.csv"
+      ],
+      "check": "Read the held-out global log-conformal interval row.",
+      "status": "VERIFIED",
+      "expected": "4.5",
+      "display": "4.5",
+      "public_ok": true
+    },
+    "comparable_variants": {
+      "value": 24,
+      "unit": "variants",
+      "source": [
+        "outputs/comparable_deals_research_20261103/matched_vs_random.csv"
+      ],
+      "check": "Counted unique options in the all-evaluable-targets rows.",
+      "status": "VERIFIED",
+      "expected": 24,
+      "public_ok": true
+    },
+    "comparable_three_deal_anchor": {
+      "value": {
+        "option": "age_trait_k3_allera_full",
+        "n": 40,
+        "coverage": 0.5,
+        "random_coverage": 0.522833333333,
+        "median_width_ratio": 6.42303245015,
+        "random_median_width_ratio": 24.9012621641
+      },
+      "unit": "option, evaluable deals, coverage fractions and high/low width ratios",
+      "source": [
+        "outputs/comparable_deals_research_20261103/matched_vs_random.csv"
+      ],
+      "check": "Read the age/trait-weighted three-deal all-era full-range option.",
+      "status": "VERIFIED",
+      "expected": [
+        "50",
+        "52"
+      ],
+      "display": [
+        "50",
+        "52"
+      ],
+      "note": "This is one option, not the maximum raw coverage across the grid.",
+      "public_ok": true
+    },
+    "comparable_best_coverage": {
+      "value": {
+        "option": "balanced_k7_era2018_full",
+        "n": 13,
+        "coverage": 0.846153846154,
+        "random_coverage": 0.814615384615,
+        "median_width_ratio": 23.0769230769,
+        "random_median_width_ratio": 133.623312262
+      },
+      "unit": "option, evaluable deals, coverage fractions and high/low width ratios",
+      "source": [
+        "outputs/comparable_deals_research_20261103/matched_vs_random.csv"
+      ],
+      "check": "Maximized the observed coverage over the all-target summaries. Designs have different sample eligibility and interval widths.",
+      "status": "SUPERSEDED",
+      "display": [
+        "84.6",
+        "81.5"
+      ],
+      "note": "The highest raw coverage estimate uses a small subset and a very wide range. The same option's later-period cell has only two evaluable targets.",
+      "resolution": "Use comparable_three_deal_anchor as the headline. The maximum can be cited only under comparable_max_raw_coverage.",
+      "public_ok": false
+    },
+    "band_accuracy_development_pre2018": {
+      "value": [
+        68.1818181818,
+        48.924242424199996
+      ],
+      "unit": "percent matched and random",
+      "source": [
+        "outputs/comparable_deals_research_20261103/band_fallback.csv",
+        "outputs/comparable_deals_research_20261103/threshold_locked_before_candidates.json"
+      ],
+      "check": "Read the selected band rule and the two accuracy columns.",
+      "status": "VERIFIED",
+      "expected": [
+        "68.2",
+        "48.9"
+      ],
+      "display": [
+        "68.2",
+        "48.9"
+      ],
+      "public_ok": true
+    },
+    "band_accuracy_holdout2018plus": {
+      "value": [
+        33.333333333300004,
+        46.3888888889
+      ],
+      "unit": "percent matched and random",
+      "source": [
+        "outputs/comparable_deals_research_20261103/band_fallback.csv",
+        "outputs/comparable_deals_research_20261103/threshold_locked_before_candidates.json"
+      ],
+      "check": "Read the selected band rule and the two accuracy columns.",
+      "status": "VERIFIED",
+      "expected": [
+        "33.3",
+        "46.4"
+      ],
+      "display": [
+        "33.3",
+        "46.4"
+      ],
+      "public_ok": true
+    },
+    "band_later_evaluation_size": {
+      "value": 18,
+      "unit": "signings",
+      "source": [
+        "outputs/comparable_deals_research_20261103/band_fallback.csv",
+        "outputs/comparable_deals_research_20261103/threshold_locked_before_candidates.json"
+      ],
+      "check": "Read sample size for the locked band rule's later period.",
+      "status": "VERIFIED",
+      "expected": 18,
+      "public_ok": true
+    },
+    "pricing_approach_direct_log": {
+      "value": {
+        "log_mae": 0.962418997485,
+        "median_baseline_log_mae": 1.14530714252,
+        "median_absolute_dollar_error": 10893088.8082,
+        "n": 21,
+        "adopted": false
+      },
+      "unit": "holdout results and adoption decision",
+      "source": [
+        "outputs/split_acquisition_contract_research_20261005/contract_family_vs_baseline.csv",
+        "outputs/split_acquisition_contract_research_20261005/conclusion.md"
+      ],
+      "check": "Read method-level holdout metrics and checked the study decision to withhold prices.",
+      "status": "VERIFIED",
+      "note": "Point log MAE is below the benchmark. The study did not establish a validated price display.",
+      "public_ok": true
+    },
+    "pricing_approach_direct_dollars": {
+      "value": {
+        "log_mae": 1.0164641208,
+        "median_baseline_log_mae": 1.14530714252,
+        "median_absolute_dollar_error": 18157842.6026,
+        "n": 21,
+        "adopted": false
+      },
+      "unit": "holdout results and adoption decision",
+      "source": [
+        "outputs/split_acquisition_contract_research_20261005/contract_family_vs_baseline.csv",
+        "outputs/split_acquisition_contract_research_20261005/conclusion.md"
+      ],
+      "check": "Read method-level holdout metrics and checked the study decision to withhold prices.",
+      "status": "VERIFIED",
+      "note": "Point log MAE is below the benchmark. The study did not establish a validated price display.",
+      "public_ok": true
+    },
+    "pricing_approach_term_x_aav_log": {
+      "value": {
+        "log_mae": 0.962418997485,
+        "median_baseline_log_mae": 1.14530714252,
+        "median_absolute_dollar_error": 10893088.8082,
+        "n": 21,
+        "adopted": false
+      },
+      "unit": "holdout results and adoption decision",
+      "source": [
+        "outputs/split_acquisition_contract_research_20261005/contract_family_vs_baseline.csv",
+        "outputs/split_acquisition_contract_research_20261005/conclusion.md"
+      ],
+      "check": "Read method-level holdout metrics and checked the study decision to withhold prices.",
+      "status": "VERIFIED",
+      "note": "Point log MAE is below the benchmark. The study did not establish a validated price display.",
+      "public_ok": true
+    },
+    "pricing_approach_term_x_aav_dollars": {
+      "value": {
+        "log_mae": 0.953275866377,
+        "median_baseline_log_mae": 1.14530714252,
+        "median_absolute_dollar_error": 17207122.7214,
+        "n": 21,
+        "adopted": false
+      },
+      "unit": "holdout results and adoption decision",
+      "source": [
+        "outputs/split_acquisition_contract_research_20261005/contract_family_vs_baseline.csv",
+        "outputs/split_acquisition_contract_research_20261005/conclusion.md"
+      ],
+      "check": "Read method-level holdout metrics and checked the study decision to withhold prices.",
+      "status": "VERIFIED",
+      "note": "Point log MAE is below the benchmark. The study did not establish a validated price display.",
+      "public_ok": true
+    },
+    "pricing_approach_range_comparables": {
+      "value": {
+        "variant_count": 24,
+        "development_rule_approved": false,
+        "adopted": false
+      },
+      "unit": "option count and adoption",
+      "source": [
+        "outputs/comparable_deals_research_20261103/matched_vs_random.csv",
+        "outputs/comparable_deals_research_20261103/threshold_locked_before_candidates.json"
+      ],
+      "check": "Read variant count and locked range decision.",
+      "status": "VERIFIED",
+      "public_ok": true
+    },
+    "pricing_approach_coarse_band": {
+      "value": {
+        "option": "age_trait_k3_allera_inner20_80",
+        "later_margin_lower_95": -0.3146759259259259,
+        "adopted": false
+      },
+      "unit": "locked band validation and adoption",
+      "source": [
+        "outputs/comparable_deals_research_20261103/band_fallback.csv",
+        "outputs/comparable_deals_research_20261103/threshold_locked_before_candidates.json"
+      ],
+      "check": "Read the rule and later paired lower bound.",
+      "status": "VERIFIED",
+      "public_ok": true
+    },
+    "canonical_six_pricing_approaches": {
+      "value": null,
+      "unit": "preexisting six-item taxonomy",
+      "source": [
+        "outputs/split_acquisition_contract_research_20261005/contract_family_vs_baseline.csv",
+        "outputs/comparable_deals_research_20261103/conclusion.md",
+        "reproducibility_20261113/public_repo/README.md"
+      ],
+      "check": "The prior README gives a count without enumerating it. Method-family outputs and comparables outputs use separate experiment groupings.",
+      "status": "RETIRED",
+      "note": "The source studies use different groupings for method families, uncertainty calibration and comparable strategies.",
+      "resolution": "Name the approaches individually using pricing_approaches_enumerated. The historical count has no auditable grouping.",
+      "public_ok": false
+    },
+    "pricing_benchmark_claim": {
+      "value": "Several method-family point errors were lower than the median benchmark. Some comparable designs had higher raw coverage than random. No pricing display passed the adoption standard.",
+      "unit": "qualified research result",
+      "source": [
+        "outputs/split_acquisition_contract_research_20261005/contract_family_vs_baseline.csv",
+        "outputs/split_acquisition_contract_research_20261005/baseline_paired_uncertainty.csv",
+        "outputs/comparable_deals_research_20261103/matched_vs_random.csv",
+        "outputs/comparable_deals_research_20261103/threshold_locked_before_candidates.json"
+      ],
+      "check": "Compared the holdout errors, paired log-error interval, range results and locked display gates.",
+      "status": "VERIFIED",
+      "note": "Individual benchmark results can be quoted at their documented scope.",
+      "resolution": "Owner approved the qualified value as the sole general pricing benchmark summary.",
+      "display_rule": "Use the recorded value verbatim for a general pricing benchmark summary.",
+      "public_ok": true
+    },
+    "pricing_display_validation_outcome": {
+      "value": "The total-guarantee model and comparable deal methods did not establish a defensible candidate price display.",
+      "unit": "adoption outcome",
+      "source": [
+        "outputs/split_acquisition_contract_research_20261005/conclusion.md",
+        "outputs/comparable_deals_research_20261103/threshold_locked_before_candidates.json"
+      ],
+      "check": "Checked the guarantee study's withholding decision and both locked comparable-display flags.",
+      "status": "VERIFIED",
+      "public_ok": true
+    },
+    "defensible_comparable_ranges": {
+      "value": 0,
+      "unit": "candidates",
+      "source": [
+        "outputs/comparable_deals_research_20261103/candidate_price_display_707.csv",
+        "outputs/comparable_deals_research_20261103/threshold_locked_before_candidates.json"
+      ],
+      "check": "Counted candidate rows assigned a range after applying the locked rule.",
+      "status": "VERIFIED",
+      "expected": 0,
+      "public_ok": true
+    },
+    "release_candidate_count": {
+      "value": 707,
+      "unit": "unique candidates",
+      "source": [
+        "release_20261103/live_board.json"
+      ],
+      "check": "Counted distinct IDs and checked the retained served data against the release payload.",
+      "status": "VERIFIED",
+      "expected": 707,
+      "public_ok": true
+    },
+    "release_recommended_count": {
+      "value": 48,
+      "unit": "candidates",
+      "source": [
+        "release_20261103/live_board.json"
+      ],
+      "check": "Counted Recommended status in the retained served board.",
+      "status": "VERIFIED",
+      "expected": 48,
+      "classification": "POLICY",
+      "public_ok": true
+    },
+    "release_pricing_withheld_count": {
+      "value": 707,
+      "unit": "candidates",
+      "source": [
+        "release_20261103/live_board.json"
+      ],
+      "check": "Counted exact withheld label in live board and cross-checked research display count.",
+      "status": "VERIFIED",
+      "expected": 707,
+      "classification": "POLICY",
+      "public_ok": true
+    },
+    "release_pricing_label": {
+      "value": "Not enough evidence to price",
+      "unit": "display text",
+      "source": [
+        "release_20261103/live_board.json"
+      ],
+      "check": "Checked the exact string shared by all board rows.",
+      "status": "VERIFIED",
+      "expected": "Not enough evidence to price",
+      "classification": "POLICY",
+      "public_ok": true
+    },
+    "release_okamoto_rank": {
+      "value": 3,
+      "unit": "rank",
+      "source": [
+        "release_20261103/live_board.json"
+      ],
+      "check": "Selected the named player in the served release snapshot.",
+      "status": "VERIFIED",
+      "expected": 3,
+      "public_ok": true
+    },
+    "release_tatsumi_rank": {
+      "value": 39,
+      "unit": "rank",
+      "source": [
+        "release_20261103/live_board.json"
+      ],
+      "check": "Selected the named player in the served release snapshot.",
+      "status": "VERIFIED",
+      "expected": 39,
+      "public_ok": true
+    },
+    "release_top30_age35plus": {
+      "value": 0,
+      "unit": "players",
+      "source": [
+        "release_20261103/top30_release.csv"
+      ],
+      "check": "Counted acquisition ages at least 35 in the saved top-30 rows.",
+      "status": "VERIFIED",
+      "expected": 0,
+      "public_ok": true
+    },
+    "release_screen_blend": {
+      "value": {
+        "domestic_percentile": 0.7,
+        "elite_trait_score": 0.3
+      },
+      "unit": "score weights",
+      "source": [
+        "release_20261103/build_release.py"
+      ],
+      "check": "Read the weighted_domestic and weighted_trait expressions in the release builder.",
+      "status": "VERIFIED",
+      "classification": "POLICY",
+      "public_ok": true
+    },
+    "release_league_multipliers": {
+      "value": {
+        "NPB": 1.0,
+        "KBO": 0.9
+      },
+      "unit": "score multipliers",
+      "source": [
+        "release_20261103/build_release.py",
+        "release_20261103/live_board.json"
+      ],
+      "check": "Read the unique published multiplier within each league and cross-checked the builder's league-factor branch.",
+      "status": "VERIFIED",
+      "classification": "POLICY",
+      "public_ok": true
+    },
+    "release_career_evidence_adjustment": {
+      "value": "The screen multiplies by an evidence reliability factor and veteran or prospect review rules affect the recommendation subset.",
+      "unit": "screen and subset rule",
+      "source": [
+        "release_20261103/build_release.py",
+        "release_20261103/checkout/release-static/methodology.txt"
+      ],
+      "check": "Checked the screen product and the eligibility conditions in the release builder.",
+      "status": "VERIFIED",
+      "classification": "POLICY",
+      "public_ok": true
+    },
+    "defect_npb_age_missing_rows": {
+      "value": 24551,
+      "unit": "NPB integration rows",
+      "source": [
+        "outputs/npb_age_patch_20260812/age_patch_summary.json",
+        "outputs/Model_1(translation_v3_full_age)/age_coverage_validation_v3.csv"
+      ],
+      "check": "Subtracted prepatch nonmissing ages from total rows and checked the separate transfer-sample age audit.",
+      "status": "VERIFIED",
+      "expected": 24551,
+      "note": "The first patch populated 5586 integration ages. Full age recovery applies to the transfer training sample, not the entire historical integration panel.",
+      "public_ok": true
+    },
+    "defect_kbo_hitters_omitted_and_restored": {
+      "value": [
+        3232,
+        6
+      ],
+      "unit": "player-season rows / positive transfers",
+      "source": [
+        "outputs/audit_rebuild_20260911/cohort_coverage.csv",
+        "outputs/Model_4_3(audited_release)/AUDIT_REVIEW.md"
+      ],
+      "check": "Checked the restored cohort cell and checked the audit's missing-position exclusion finding.",
+      "status": "VERIFIED",
+      "expected": [
+        3232,
+        6
+      ],
+      "public_ok": true
+    },
+    "defect_stale_contract_war": {
+      "value": true,
+      "unit": "repair regression passed",
+      "source": [
+        "outputs/Model_4_3(audited_release)/validation_checks_v43.csv",
+        "outputs/Model_4_3(audited_release)/AUDIT_REVIEW.md"
+      ],
+      "check": "Checked the audit description of stale input and the reported synchronization check.",
+      "status": "VERIFIED",
+      "expected": true,
+      "public_ok": true
+    },
+    "defect_missing_treated_as_zero": {
+      "value": "Missing files and ambiguous matches leave the WAR target unavailable. Missing board values display as unavailable separately from zero.",
+      "unit": "verified repair scope",
+      "source": [
+        "workbook_work/test_target_missingness.py",
+        "outputs/model_generalization_audit_20260913/DECISION.md",
+        "release_20261103/release_validation.csv"
+      ],
+      "check": "Checked missingness regression cases and the released unknown-age null check.",
+      "status": "VERIFIED",
+      "note": "The earlier audit still flagged name absence as a distinct zero-assumption case.",
+      "public_ok": true
+    },
+    "defect_full_sample_development_weights": {
+      "value": "Prior split-screen non-incumbent weights used full historical transfer effects. The later separation study restricted effect fitting to development identities.",
+      "unit": "verified repair scope",
+      "source": [
+        "outputs/split_acquisition_contract_research_20261005/research.py",
+        "outputs/baserunning_separation_20261013/fitting_selection_identity_audit.csv",
+        "outputs/baserunning_separation_20261013/screen_contract_separation.md"
+      ],
+      "check": "Located the full-history effect selector and confirmed all rows marked used_in_effect_fit are in development.",
+      "status": "VERIFIED",
+      "public_ok": true
+    },
+    "remaining_career_length_built": {
+      "value": false,
+      "unit": "boolean",
+      "source": [
+        "outputs/window_career_research_20261009/career_summary.json",
+        "release_20261103/checkout/release-static/methodology.txt"
+      ],
+      "check": "Read lifetime_defensible and checked the released omission.",
+      "status": "VERIFIED",
+      "expected": false,
+      "note": "Exploratory continuation analysis exists. Insufficient follow-up and unsupported entry mapping prevented release.",
+      "public_ok": true
+    },
+    "direct_raw_stat_input_status": {
+      "value": "Pending",
+      "unit": "feature status",
+      "source": [
+        "release_20261103/checkout/release-static/methodology.txt"
+      ],
+      "check": "Located the deployed methodology sentence about raw-stat entry.",
+      "status": "VERIFIED",
+      "public_ok": true
+    },
+    "comparable_max_raw_coverage": {
+      "value": {
+        "option": "balanced_k7_era2018_full",
+        "n": 13,
+        "coverage": 0.846153846154,
+        "random_coverage": 0.814615384615,
+        "median_width_ratio": 23.0769230769,
+        "random_median_width_ratio": 133.623312262
+      },
+      "unit": "option, evaluable deals, coverage fractions and high/low width ratios",
+      "source": [
+        "outputs/comparable_deals_research_20261103/matched_vs_random.csv"
+      ],
+      "check": "Maximized the observed coverage over the all-target summaries. Designs have different sample eligibility and interval widths.",
+      "display": [
+        "84.6",
+        "81.5"
+      ],
+      "note": "The highest raw coverage estimate uses a small subset and a very wide range. The same option's later-period cell has only two evaluable targets.",
+      "status": "VERIFIED",
+      "display_rule": "only cite together with n=13 and the median width ratio",
+      "public_ok": true
+    },
+    "pricing_approaches_enumerated": {
+      "value": [
+        {
+          "name": "Direct regression on log total guarantee",
+          "result_fact": "pricing_approach_direct_log",
+          "key_result": {
+            "log_mae": 0.962418997485,
+            "median_baseline_log_mae": 1.14530714252,
+            "median_absolute_dollar_error": 10893088.8082,
+            "n": 21,
+            "adopted": false
+          },
+          "adopted": false
+        },
+        {
+          "name": "Direct regression on total guarantee in dollars",
+          "result_fact": "pricing_approach_direct_dollars",
+          "key_result": {
+            "log_mae": 1.0164641208,
+            "median_baseline_log_mae": 1.14530714252,
+            "median_absolute_dollar_error": 18157842.6026,
+            "n": 21,
+            "adopted": false
+          },
+          "adopted": false
+        },
+        {
+          "name": "Log term and annual value models, multiplied",
+          "result_fact": "pricing_approach_term_x_aav_log",
+          "key_result": {
+            "log_mae": 0.962418997485,
+            "median_baseline_log_mae": 1.14530714252,
+            "median_absolute_dollar_error": 10893088.8082,
+            "n": 21,
+            "adopted": false
+          },
+          "adopted": false
+        },
+        {
+          "name": "Dollar-scale term and annual value models, multiplied",
+          "result_fact": "pricing_approach_term_x_aav_dollars",
+          "key_result": {
+            "log_mae": 0.953275866377,
+            "median_baseline_log_mae": 1.14530714252,
+            "median_absolute_dollar_error": 17207122.7214,
+            "n": 21,
+            "adopted": false
+          },
+          "adopted": false
+        },
+        {
+          "name": "Historical Asian-transfer comparable ranges",
+          "result_fact": "pricing_approach_range_comparables",
+          "key_result": {
+            "variant_count": 24,
+            "development_rule_approved": false,
+            "adopted": false
+          },
+          "adopted": false
+        },
+        {
+          "name": "Historical Asian-transfer coarse price bands",
+          "result_fact": "pricing_approach_coarse_band",
+          "key_result": {
+            "option": "age_trait_k3_allera_inner20_80",
+            "later_margin_lower_95": -0.3146759259259259,
+            "adopted": false
+          },
+          "adopted": false
+        },
+        {
+          "name": "Empirical prediction intervals for the total guarantee",
+          "result_fact": "total_guarantee_interval_relative_width",
+          "key_result": {
+            "median_width_to_point_ratio": 4.53306589318,
+            "display": "4.5",
+            "unit": "median width divided by point estimate at nominal 80% coverage"
+          },
+          "adopted": false
+        }
+      ],
+      "unit": "named method families and display studies",
+      "status": "VERIFIED",
+      "source": [
+        "outputs/comparable_deals_research_20261103/band_fallback.csv",
+        "outputs/comparable_deals_research_20261103/matched_vs_random.csv",
+        "outputs/comparable_deals_research_20261103/threshold_locked_before_candidates.json",
+        "outputs/split_acquisition_contract_research_20261005/conclusion.md",
+        "outputs/split_acquisition_contract_research_20261005/contract_family_vs_baseline.csv",
+        "outputs/split_acquisition_contract_research_20261005/interval_coverage_measured.csv"
+      ],
+      "check": "Built the list from the frozen pricing approach results and the empirical prediction interval study.",
+      "resolution": "This list names reported families and display studies. It does not count individual design variants.",
+      "public_ok": true
+    },
+    "contract_training_deals": {
+      "value": 62,
+      "unit": "usable first MLB contract guarantees",
+      "source": [
+        "outputs/split_acquisition_contract_research_20261005/contract_label_construction.csv"
+      ],
+      "check": "Counted usable_for_model rows and checked recorded exclusions and target definition.",
+      "status": "VERIFIED",
+      "expected": 62,
+      "exclusion_rule": "Requires a documented guaranteed amount and a verified historical feature row. Excludes international amateur bonus pool signings, conditional MLB salary and missing or undocumented guarantees. Excludes posting fees from the guarantee target.",
+      "recorded_dispositions": {
+        "missing_or_undocumented_total_guarantee": 21,
+        "usable_for_model": 62,
+        "usable_label_but_no_verified_76_feature_row": 6,
+        "excluded_conditional_MLB_salary_not_guarantee": 1,
+        "excluded_international_amateur_bonus_pool": 1
+      },
+      "public_ok": true
+    },
+    "total_guarantee_interval_relative_width_90": {
+      "value": 8.5410633123,
+      "unit": "median interval width divided by point estimate at nominal 90% coverage",
+      "source": [
+        "outputs/split_acquisition_contract_research_20261005/interval_coverage_measured.csv"
+      ],
+      "check": "Read the time-ordered global log-conformal interval row at nominal 90% coverage.",
+      "status": "VERIFIED",
+      "expected": "more than 8",
+      "display": "more than 8 times the point estimate",
+      "public_ok": true
+    },
+    "aging_only_tatsumi_ranks": {
+      "value": [
+        20,
+        11
+      ],
+      "unit": "ranks before and after",
+      "source": [
+        "outputs/aging_curve_research_20261002/ranking_change_707.csv"
+      ],
+      "check": "Read old_rank and new_rank for the same player in the age-only comparison.",
+      "status": "VERIFIED",
+      "expected": [
+        20,
+        11
+      ],
+      "classification": "EVIDENCE",
+      "public_ok": true
+    },
+    "release_maki_rank_and_tier": {
+      "value": {
+        "rank": 5,
+        "domestic_tier": "B"
+      },
+      "unit": "v14 rank and domestic tier",
+      "source": [
+        "release_20261103/live_board.json"
+      ],
+      "check": "Read Maki's rank and domestic tier from the retained served release payload.",
+      "status": "VERIFIED",
+      "expected": {
+        "rank": 5,
+        "domestic_tier": "B"
+      },
+      "public_ok": true
+    },
+    "release_domestic_columns_and_screen_scope": {
+      "value": "Domestic tier and score describe 2025 league performance. Screening rank uses the three-season window.",
+      "unit": "board display definition",
+      "source": [
+        "release_20261103/checkout/release-static/index.html"
+      ],
+      "check": "Located the published explanatory text directly above the candidate table.",
+      "status": "VERIFIED",
+      "classification": "POLICY",
+      "public_ok": true
+    },
+    "release_top30_oldest_age": {
+      "value": 32,
+      "unit": "acquisition age in years",
+      "source": [
+        "release_20261103/top30_release.csv"
+      ],
+      "check": "Took the maximum observed acquisition age across the saved top-30 ranks.",
+      "status": "VERIFIED",
+      "expected": 32,
+      "public_ok": true
+    },
+    "okamoto_2025_games": {
+      "value": 69,
+      "unit": "games",
+      "source": [
+        "outputs/window_career_research_20261009/okamoto_tatsumi_season_contributions.csv"
+      ],
+      "check": "Read the season contribution row.",
+      "status": "VERIFIED",
+      "expected": 69,
+      "public_ok": true
+    },
+    "okamoto_career_games_range": {
+      "value": [
+        3,
+        143
+      ],
+      "unit": "games per recorded NPB season",
+      "source": [
+        "Data_cleaning(tiering)/NPB/npb_batting_2015.csv",
+        "Data_cleaning(tiering)/NPB/npb_batting_2016.csv",
+        "Data_cleaning(tiering)/NPB/npb_batting_2017.csv",
+        "Data_cleaning(tiering)/NPB/npb_batting_2018.csv",
+        "Data_cleaning(tiering)/NPB/npb_batting_2019.csv",
+        "Data_cleaning(tiering)/NPB/npb_batting_2020.csv",
+        "Data_cleaning(tiering)/NPB/npb_batting_2021.csv",
+        "Data_cleaning(tiering)/NPB/npb_batting_2022.csv",
+        "Data_cleaning(tiering)/NPB/npb_batting_2023.csv",
+        "Data_cleaning(tiering)/NPB/npb_batting_2024.csv",
+        "Data_cleaning(tiering)/NPB/npb_batting_2025.csv"
+      ],
+      "check": "Matched stable player ID across recorded NPB batting seasons and read minimum and maximum games.",
+      "status": "RETIRED",
+      "expected": [
+        118,
+        143
+      ],
+      "note": "The expected range is supported only for the established pre-2025 seasons. The full series includes early short seasons.",
+      "public_ok": false,
+      "resolution": "Owner's earlier wording was imprecise. Use okamoto_2018_to_2024_games_range."
+    },
+    "okamoto_2018_to_2024_games_range": {
+      "value": [
+        118,
+        143
+      ],
+      "unit": "games per season, 2018 to 2024",
+      "source": [
+        "Data_cleaning(tiering)/NPB/npb_batting_2018.csv",
+        "Data_cleaning(tiering)/NPB/npb_batting_2019.csv",
+        "Data_cleaning(tiering)/NPB/npb_batting_2020.csv",
+        "Data_cleaning(tiering)/NPB/npb_batting_2021.csv",
+        "Data_cleaning(tiering)/NPB/npb_batting_2022.csv",
+        "Data_cleaning(tiering)/NPB/npb_batting_2023.csv",
+        "Data_cleaning(tiering)/NPB/npb_batting_2024.csv"
+      ],
+      "check": "Counted games for the stable player ID in the specified pre-2025 seasons.",
+      "status": "VERIFIED",
+      "display": "118 to 143 games per season from 2018 to 2024",
+      "note": "Use this scoped fact when describing the established-season range.",
+      "public_ok": true
+    },
+    "hitter_window_delta_ap": {
+      "value": 0.005961538462,
+      "unit": "average precision difference",
+      "source": [
+        "outputs/window_career_research_20261009/time_ordered_validation.csv"
+      ],
+      "check": "Subtracted the saved held-out incumbent hitter AP from the saved three-year-only hitter AP at recorded precision.",
+      "status": "VERIFIED",
+      "from_ap": 0.624038461538,
+      "to_ap": 0.63,
+      "scope": "Window-only change before the released S3 running policy.",
+      "n_transferred": 5,
+      "public_ok": true
+    },
+    "hitter_window_paired_ap_interval": {
+      "value": null,
+      "unit": "paired bootstrap 95% interval in AP",
+      "source": [
+        "outputs/window_career_research_20261009/time_ordered_validation.csv",
+        "release_20261103/release_validation.csv",
+        "outputs/baserunning_separation_20261013/paired_predictive_uncertainty.csv"
+      ],
+      "check": "Checked saved release bootstrap fields and variant uncertainty tables. The release records a cross-window interval for pitchers. The hitter intervals compare running variants within each window.",
+      "status": "NOT_COMPUTED",
+      "interval_includes_zero": null,
+      "note": "The two hitter point scores are available. The requested paired hitter cross-window interval is absent. No new resampling was substituted for an archived result.",
+      "public_ok": false,
+      "resolution": "No paired interval was archived and none will be computed after the freeze."
+    },
+    "release_tatsumi_aging_and_window": {
+      "value": {
+        "before_estimated_aging": 20,
+        "estimated_aging_only": 11,
+        "estimated_aging_and_three_year_window_only": 6,
+        "estimated_aging_and_S3_single_season_sensitivity": 91,
+        "v14_estimated_aging_three_year_window_and_S3": 39
+      },
+      "unit": "rank by experiment",
+      "source": [
+        "outputs/aging_curve_research_20261002/ranking_change_707.csv",
+        "outputs/window_career_research_20261009/okamoto_tatsumi_new_structure.csv",
+        "outputs/baserunning_separation_20261013/okamoto_tatsumi_by_variant.csv",
+        "release_20261103/live_board.json"
+      ],
+      "check": "Joined saved named-player rows. Single-season S3 is a separate sensitivity experiment.",
+      "status": "VERIFIED",
+      "note": "The released rank includes both the three-year window and the final running policy.",
+      "public_ok": true
+    },
+    "vanished_improvements": {
+      "value": [
+        {
+          "approach": "Quadratic age adjustment for hitter WAR",
+          "test": "Full-age re-evaluation under the one-standard-error rule, rather than a time split.",
+          "outcome": "The earlier gain did not survive the full-age check.",
+          "result_facts": [
+            "quadratic_age_hitter_baseline_mae",
+            "quadratic_age_hitter_selected_mae",
+            "full_age_hitter_selected_mae"
+          ],
+          "source": [
+            "outputs/Model_1(translation_v3_full_age)/v2_vs_v3_comparison.csv"
+          ]
+        },
+        {
+          "approach": "Reduced or dropped baserunning category weights",
+          "test": "Historical development versus later transfer evaluation",
+          "outcome": "Development AP gains reversed in later evaluation.",
+          "recorded_ap": {
+            "drop_baserunning": {
+              "development": 0.4373784438285936,
+              "evaluation": 0.5706043956043956
+            },
+            "small_empirical_baserunning": {
+              "development": 0.438632314861823,
+              "evaluation": 0.5654761904761905
+            },
+            "equal_weight_benchmark": {
+              "development": 0.39669413147757476,
+              "evaluation": 0.6240384615384615
+            }
+          },
+          "source": [
+            "outputs/split_acquisition_contract_research_20261005/full_screen_ranking_performance.csv"
+          ]
+        },
+        {
+          "approach": "Total guarantee model",
+          "test": "Time-ordered benchmark and paired log-error check",
+          "outcome": "Point log error remained lower. The later paired interval included zero and median dollar error was worse.",
+          "result_facts": [
+            "total_guarantee_model_log_mae",
+            "total_guarantee_median_log_mae",
+            "total_guarantee_log_mae_difference_interval",
+            "total_guarantee_median_dollar_error_worse"
+          ],
+          "source": [
+            "outputs/split_acquisition_contract_research_20261005/baseline_paired_uncertainty.csv"
+          ]
+        },
+        {
+          "approach": "Coarse price bands from historical transfers",
+          "test": "Development versus later signing cohorts",
+          "outcome": "The selected band's accuracy advantage over random comparables reversed.",
+          "result_facts": [
+            "band_later_evaluation_size",
+            "band_accuracy_development_pre2018",
+            "band_accuracy_holdout2018plus"
+          ],
+          "source": [
+            "outputs/comparable_deals_research_20261103/band_fallback.csv",
+            "outputs/comparable_deals_research_20261103/threshold_locked_before_candidates.json"
+          ]
+        },
+        {
+          "approach": "Earlier direct and stacked contract recipes",
+          "test": "Repeated nested versus time-ordered paired dollar error against the pooled median",
+          "outcome": "Every listed family had an interval entirely below zero in repeated nested evaluation and an interval including zero in the time-ordered evaluation.",
+          "families": [
+            "direct",
+            "war_stack",
+            "war_move_stack",
+            "war_move_legacy_traits",
+            "war_move_observed_traits"
+          ],
+          "result_facts": [
+            "older_contract_recipe_error_intervals"
+          ],
+          "source": [
+            "outputs/Model_6(completed_calculation_review)/summary.json"
+          ]
+        }
+      ],
+      "unit": "gains that did not survive stronger checks",
+      "source": [
+        "outputs/split_acquisition_contract_research_20261005/full_screen_ranking_performance.csv",
+        "outputs/Model_6(completed_calculation_review)/summary.json",
+        "outputs/Model_1(translation_v3_full_age)/v2_vs_v3_comparison.csv",
+        "outputs/comparable_deals_research_20261103/band_fallback.csv",
+        "outputs/comparable_deals_research_20261103/threshold_locked_before_candidates.json",
+        "outputs/split_acquisition_contract_research_20261005/baseline_paired_uncertainty.csv",
+        "outputs/split_acquisition_contract_research_20261005/contract_model_vs_baseline.csv"
+      ],
+      "check": "Compared the saved versions and evaluated the relevant development and later metrics within each study.",
+      "status": "VERIFIED",
+      "note": "The studies use distinct checks and units. The quadratic result reversed after improved age coverage. The total guarantee point improvement did not reverse.",
+      "public_ok": true
+    },
+    "vanished_improvement_quadratic_age": {
+      "value": {
+        "approach": "Quadratic age adjustment for hitter WAR",
+        "test": "Full-age re-evaluation under the one-standard-error rule, rather than a time split.",
+        "outcome": "The earlier gain did not survive the full-age check.",
+        "result_facts": [
+          "quadratic_age_hitter_baseline_mae",
+          "quadratic_age_hitter_selected_mae",
+          "full_age_hitter_selected_mae"
+        ],
+        "source": [
+          "outputs/Model_1(translation_v3_full_age)/v2_vs_v3_comparison.csv"
+        ]
+      },
+      "unit": "recorded result under stronger verification",
+      "source": [
+        "outputs/Model_1(translation_v3_full_age)/v2_vs_v3_comparison.csv"
+      ],
+      "check": "Preserved the scope and outcome documented under vanished_improvements.",
+      "status": "VERIFIED",
+      "public_ok": true
+    },
+    "vanished_improvement_reduced_running": {
+      "value": {
+        "approach": "Reduced or dropped baserunning category weights",
+        "test": "Historical development versus later transfer evaluation",
+        "outcome": "Development AP gains reversed in later evaluation.",
+        "recorded_ap": {
+          "drop_baserunning": {
+            "development": 0.4373784438285936,
+            "evaluation": 0.5706043956043956
+          },
+          "small_empirical_baserunning": {
+            "development": 0.438632314861823,
+            "evaluation": 0.5654761904761905
+          },
+          "equal_weight_benchmark": {
+            "development": 0.39669413147757476,
+            "evaluation": 0.6240384615384615
+          }
+        },
+        "source": [
+          "outputs/split_acquisition_contract_research_20261005/full_screen_ranking_performance.csv"
+        ]
+      },
+      "unit": "recorded result under stronger verification",
+      "source": [
+        "outputs/split_acquisition_contract_research_20261005/full_screen_ranking_performance.csv"
+      ],
+      "check": "Preserved the scope and outcome documented under vanished_improvements.",
+      "status": "VERIFIED",
+      "public_ok": true
+    },
+    "vanished_improvement_total_guarantee": {
+      "value": {
+        "approach": "Total guarantee model",
+        "test": "Time-ordered benchmark and paired log-error check",
+        "outcome": "Point log error remained lower. The later paired interval included zero and median dollar error was worse.",
+        "result_facts": [
+          "total_guarantee_model_log_mae",
+          "total_guarantee_median_log_mae",
+          "total_guarantee_log_mae_difference_interval",
+          "total_guarantee_median_dollar_error_worse"
+        ],
+        "source": [
+          "outputs/split_acquisition_contract_research_20261005/baseline_paired_uncertainty.csv"
+        ]
+      },
+      "unit": "recorded result under stronger verification",
+      "source": [
+        "outputs/split_acquisition_contract_research_20261005/baseline_paired_uncertainty.csv"
+      ],
+      "check": "Preserved the scope and outcome documented under vanished_improvements.",
+      "status": "VERIFIED",
+      "public_ok": true
+    },
+    "vanished_improvement_coarse_bands": {
+      "value": {
+        "approach": "Coarse price bands from historical transfers",
+        "test": "Development versus later signing cohorts",
+        "outcome": "The selected band's accuracy advantage over random comparables reversed.",
+        "result_facts": [
+          "band_later_evaluation_size",
+          "band_accuracy_development_pre2018",
+          "band_accuracy_holdout2018plus"
+        ],
+        "source": [
+          "outputs/comparable_deals_research_20261103/band_fallback.csv",
+          "outputs/comparable_deals_research_20261103/threshold_locked_before_candidates.json"
+        ]
+      },
+      "unit": "recorded result under stronger verification",
+      "source": [
+        "outputs/comparable_deals_research_20261103/band_fallback.csv",
+        "outputs/comparable_deals_research_20261103/threshold_locked_before_candidates.json"
+      ],
+      "check": "Preserved the scope and outcome documented under vanished_improvements.",
+      "status": "VERIFIED",
+      "public_ok": true
+    },
+    "vanished_improvement_earlier_contract_recipes": {
+      "value": {
+        "approach": "Earlier direct and stacked contract recipes",
+        "test": "Repeated nested versus time-ordered paired dollar error against the pooled median",
+        "outcome": "Every listed family had an interval entirely below zero in repeated nested evaluation and an interval including zero in the time-ordered evaluation.",
+        "families": [
+          "direct",
+          "war_stack",
+          "war_move_stack",
+          "war_move_legacy_traits",
+          "war_move_observed_traits"
+        ],
+        "result_facts": [
+          "older_contract_recipe_error_intervals"
+        ],
+        "source": [
+          "outputs/Model_6(completed_calculation_review)/summary.json"
+        ]
+      },
+      "unit": "recorded result under stronger verification",
+      "source": [
+        "outputs/Model_6(completed_calculation_review)/summary.json"
+      ],
+      "check": "Preserved the scope and outcome documented under vanished_improvements.",
+      "status": "VERIFIED",
+      "public_ok": true
+    },
+    "screen_ap_difference_intervals": {
+      "value": [
+        {
+          "window": "single",
+          "variant": "S1",
+          "role": "batting",
+          "n_transferred": "5",
+          "metric": "AP",
+          "interval": [
+            -0.174398538961,
+            0.064955988456
+          ],
+          "interval_includes_zero": true,
+          "difference": -0.0308566433566
+        },
+        {
+          "window": "single",
+          "variant": "S2",
+          "role": "batting",
+          "n_transferred": "5",
+          "metric": "AP",
+          "interval": [
+            -0.179619617225,
+            0.0718708619812
+          ],
+          "interval_includes_zero": true,
+          "difference": -0.0308566433566
+        },
+        {
+          "window": "single",
+          "variant": "S3",
+          "role": "batting",
+          "n_transferred": "5",
+          "metric": "AP",
+          "interval": [
+            -0.135149710584,
+            0.0482144660895
+          ],
+          "interval_includes_zero": true,
+          "difference": -0.0263111888112
+        },
+        {
+          "window": "single",
+          "variant": "P_empirical",
+          "role": "batting",
+          "n_transferred": "5",
+          "metric": "AP",
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "interval_includes_zero": true,
+          "difference": 0.0
+        },
+        {
+          "window": "single",
+          "variant": "P_no_IP",
+          "role": "batting",
+          "n_transferred": "5",
+          "metric": "AP",
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "interval_includes_zero": true,
+          "difference": 0.0
+        },
+        {
+          "window": "single",
+          "variant": "S1",
+          "role": "pitching",
+          "n_transferred": "11",
+          "metric": "AP",
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "interval_includes_zero": true,
+          "difference": 0.0
+        },
+        {
+          "window": "single",
+          "variant": "S2",
+          "role": "pitching",
+          "n_transferred": "11",
+          "metric": "AP",
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "interval_includes_zero": true,
+          "difference": 0.0
+        },
+        {
+          "window": "single",
+          "variant": "S3",
+          "role": "pitching",
+          "n_transferred": "11",
+          "metric": "AP",
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "interval_includes_zero": true,
+          "difference": 0.0
+        },
+        {
+          "window": "single",
+          "variant": "P_empirical",
+          "role": "pitching",
+          "n_transferred": "11",
+          "metric": "AP",
+          "interval": [
+            -0.195426637854,
+            0.135311997937
+          ],
+          "interval_includes_zero": true,
+          "difference": -0.030298845809
+        },
+        {
+          "window": "single",
+          "variant": "P_no_IP",
+          "role": "pitching",
+          "n_transferred": "11",
+          "metric": "AP",
+          "interval": [
+            -0.0701307290599,
+            0.184745738036
+          ],
+          "interval_includes_zero": true,
+          "difference": 0.0390615186665
+        },
+        {
+          "window": "three_year",
+          "variant": "S1",
+          "role": "batting",
+          "n_transferred": "5",
+          "metric": "AP",
+          "interval": [
+            -0.167384803922,
+            0.0494440951206
+          ],
+          "interval_includes_zero": true,
+          "difference": -0.0378787878788
+        },
+        {
+          "window": "three_year",
+          "variant": "S2",
+          "role": "batting",
+          "n_transferred": "5",
+          "metric": "AP",
+          "interval": [
+            -0.133504201681,
+            0.0504761904762
+          ],
+          "interval_includes_zero": true,
+          "difference": -0.0277777777778
+        },
+        {
+          "window": "three_year",
+          "variant": "S3",
+          "role": "batting",
+          "n_transferred": "5",
+          "metric": "AP",
+          "interval": [
+            -0.124524399233,
+            0.0615119463869
+          ],
+          "interval_includes_zero": true,
+          "difference": -0.0223684210526
+        },
+        {
+          "window": "three_year",
+          "variant": "P_empirical",
+          "role": "batting",
+          "n_transferred": "5",
+          "metric": "AP",
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "interval_includes_zero": true,
+          "difference": 0.0
+        },
+        {
+          "window": "three_year",
+          "variant": "P_no_IP",
+          "role": "batting",
+          "n_transferred": "5",
+          "metric": "AP",
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "interval_includes_zero": true,
+          "difference": 0.0
+        },
+        {
+          "window": "three_year",
+          "variant": "S1",
+          "role": "pitching",
+          "n_transferred": "11",
+          "metric": "AP",
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "interval_includes_zero": true,
+          "difference": 0.0
+        },
+        {
+          "window": "three_year",
+          "variant": "S2",
+          "role": "pitching",
+          "n_transferred": "11",
+          "metric": "AP",
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "interval_includes_zero": true,
+          "difference": 0.0
+        },
+        {
+          "window": "three_year",
+          "variant": "S3",
+          "role": "pitching",
+          "n_transferred": "11",
+          "metric": "AP",
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "interval_includes_zero": true,
+          "difference": 0.0
+        },
+        {
+          "window": "three_year",
+          "variant": "P_empirical",
+          "role": "pitching",
+          "n_transferred": "11",
+          "metric": "AP",
+          "interval": [
+            -0.0412538726134,
+            0.150201403484
+          ],
+          "interval_includes_zero": true,
+          "difference": 0.0417524440851
+        },
+        {
+          "window": "three_year",
+          "variant": "P_no_IP",
+          "role": "pitching",
+          "n_transferred": "11",
+          "metric": "AP",
+          "interval": [
+            -0.0443706319276,
+            0.131265426738
+          ],
+          "interval_includes_zero": true,
+          "difference": 0.0355361254567
+        }
+      ],
+      "unit": "saved differences and paired 95% intervals",
+      "source": [
+        "outputs/baserunning_separation_20261013/paired_predictive_uncertainty.csv"
+      ],
+      "check": "Copied saved intervals at their recorded precision. Checked whether each lower bound is at most zero and each upper bound is at least zero.",
+      "status": "VERIFIED",
+      "public_ok": true
+    },
+    "total_guarantee_paired_error_intervals": {
+      "value": [
+        {
+          "evaluation": "nested_leave_one_player_out_development",
+          "n": "41",
+          "metric": "log_mae",
+          "interval": [
+            -0.506982629238,
+            -0.0801556910105
+          ],
+          "interval_includes_zero": false,
+          "difference": -0.294026974976
+        },
+        {
+          "evaluation": "nested_leave_one_player_out_development",
+          "n": "41",
+          "metric": "dollar_mae",
+          "interval": [
+            -9007934.43063,
+            -2087525.92614
+          ],
+          "interval_includes_zero": false,
+          "difference": -5231235.74351
+        },
+        {
+          "evaluation": "time_ordered_holdout_2018_plus",
+          "n": "21",
+          "metric": "log_mae",
+          "interval": [
+            -0.415853458856,
+            0.0439637236612
+          ],
+          "interval_includes_zero": true,
+          "difference": -0.182888145031
+        },
+        {
+          "evaluation": "time_ordered_holdout_2018_plus",
+          "n": "21",
+          "metric": "dollar_mae",
+          "interval": [
+            -8271448.55488,
+            -481451.904796
+          ],
+          "interval_includes_zero": false,
+          "difference": -3939045.8092
+        }
+      ],
+      "unit": "saved differences and paired 95% intervals",
+      "source": [
+        "outputs/split_acquisition_contract_research_20261005/baseline_paired_uncertainty.csv"
+      ],
+      "check": "Copied saved intervals at their recorded precision. Checked whether each lower bound is at most zero and each upper bound is at least zero.",
+      "status": "VERIFIED",
+      "public_ok": true
+    },
+    "legacy_category_weight_error_intervals": {
+      "value": [
+        {
+          "alternative": "A_equal",
+          "n": "273",
+          "metric": "contract log MAE",
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "interval_includes_zero": true,
+          "difference": 0.0
+        },
+        {
+          "alternative": "B_market_power",
+          "n": "273",
+          "metric": "contract log MAE",
+          "interval": [
+            0.00566201391679,
+            0.0936903588006
+          ],
+          "interval_includes_zero": false,
+          "difference": 0.0475076300319
+        },
+        {
+          "alternative": "C_low_running",
+          "n": "273",
+          "metric": "contract log MAE",
+          "interval": [
+            0.0107916753401,
+            0.0864636513348
+          ],
+          "interval_includes_zero": false,
+          "difference": 0.0469506972517
+        },
+        {
+          "alternative": "D_no_running",
+          "n": "273",
+          "metric": "contract log MAE",
+          "interval": [
+            0.0121073421167,
+            0.108854750578
+          ],
+          "interval_includes_zero": false,
+          "difference": 0.0581904771129
+        },
+        {
+          "alternative": "E_penalty_q10",
+          "n": "273",
+          "metric": "contract log MAE",
+          "interval": [
+            0.0121073421167,
+            0.108854750578
+          ],
+          "interval_includes_zero": false,
+          "difference": 0.0581904771129
+        },
+        {
+          "alternative": "E_penalty_q25",
+          "n": "273",
+          "metric": "contract log MAE",
+          "interval": [
+            0.0121073421167,
+            0.108854750578
+          ],
+          "interval_includes_zero": false,
+          "difference": 0.0581904771129
+        },
+        {
+          "alternative": "F_cap_2",
+          "n": "273",
+          "metric": "contract log MAE",
+          "interval": [
+            -0.00890977779266,
+            0.00668287366387
+          ],
+          "interval_includes_zero": true,
+          "difference": -0.00026164300842
+        },
+        {
+          "alternative": "F_cap_3",
+          "n": "273",
+          "metric": "contract log MAE",
+          "interval": [
+            -0.00697296667514,
+            0.000523589166846
+          ],
+          "interval_includes_zero": true,
+          "difference": -0.00226716875427
+        }
+      ],
+      "unit": "saved differences and paired 95% intervals",
+      "source": [
+        "outputs/category_weighting_research_20261003/heldout_paired_uncertainty.csv"
+      ],
+      "check": "Copied saved intervals at their recorded precision. Checked whether each lower bound is at most zero and each upper bound is at least zero.",
+      "status": "VERIFIED",
+      "public_ok": true
+    },
+    "older_contract_recipe_error_intervals": {
+      "value": [
+        {
+          "design": "random_nested",
+          "family": "direct",
+          "scope": "Descriptive player bootstrap; not independent confirmation; training-fold dependence not modeled",
+          "metric": "2025 USD three-year-equivalent contract MAE minus pooled median baseline",
+          "interval": [
+            -3538375.142168467,
+            -432206.37699386163
+          ],
+          "interval_includes_zero": false,
+          "difference": -2004585.4626454911
+        },
+        {
+          "design": "random_nested",
+          "family": "war_stack",
+          "scope": "Descriptive player bootstrap; not independent confirmation; training-fold dependence not modeled",
+          "metric": "2025 USD three-year-equivalent contract MAE minus pooled median baseline",
+          "interval": [
+            -4545221.522463479,
+            -1018229.4955287742
+          ],
+          "interval_includes_zero": false,
+          "difference": -2748389.1088411505
+        },
+        {
+          "design": "random_nested",
+          "family": "war_move_stack",
+          "scope": "Descriptive player bootstrap; not independent confirmation; training-fold dependence not modeled",
+          "metric": "2025 USD three-year-equivalent contract MAE minus pooled median baseline",
+          "interval": [
+            -4257037.241798576,
+            -1068686.8808267605
+          ],
+          "interval_includes_zero": false,
+          "difference": -2632792.744346286
+        },
+        {
+          "design": "random_nested",
+          "family": "war_move_legacy_traits",
+          "scope": "Descriptive player bootstrap; not independent confirmation; training-fold dependence not modeled",
+          "metric": "2025 USD three-year-equivalent contract MAE minus pooled median baseline",
+          "interval": [
+            -4867852.666536834,
+            -1063535.600735408
+          ],
+          "interval_includes_zero": false,
+          "difference": -2887807.0158419507
+        },
+        {
+          "design": "random_nested",
+          "family": "war_move_observed_traits",
+          "scope": "Descriptive player bootstrap; not independent confirmation; training-fold dependence not modeled",
+          "metric": "2025 USD three-year-equivalent contract MAE minus pooled median baseline",
+          "interval": [
+            -4208822.008548804,
+            -1001319.6382324941
+          ],
+          "interval_includes_zero": false,
+          "difference": -2591676.509241861
+        },
+        {
+          "design": "time",
+          "family": "direct",
+          "scope": "Descriptive player bootstrap; not independent confirmation; training-fold dependence not modeled",
+          "metric": "2025 USD three-year-equivalent contract MAE minus pooled median baseline",
+          "interval": [
+            -2294783.5965702245,
+            531170.0352535539
+          ],
+          "interval_includes_zero": true,
+          "difference": -882007.6621567807
+        },
+        {
+          "design": "time",
+          "family": "war_stack",
+          "scope": "Descriptive player bootstrap; not independent confirmation; training-fold dependence not modeled",
+          "metric": "2025 USD three-year-equivalent contract MAE minus pooled median baseline",
+          "interval": [
+            -3098526.306137098,
+            218308.9436629103
+          ],
+          "interval_includes_zero": true,
+          "difference": -1435906.6200252634
+        },
+        {
+          "design": "time",
+          "family": "war_move_stack",
+          "scope": "Descriptive player bootstrap; not independent confirmation; training-fold dependence not modeled",
+          "metric": "2025 USD three-year-equivalent contract MAE minus pooled median baseline",
+          "interval": [
+            -2803427.1666950793,
+            2554902.449459026
+          ],
+          "interval_includes_zero": true,
+          "difference": -352732.8579245387
+        },
+        {
+          "design": "time",
+          "family": "war_move_legacy_traits",
+          "scope": "Descriptive player bootstrap; not independent confirmation; training-fold dependence not modeled",
+          "metric": "2025 USD three-year-equivalent contract MAE minus pooled median baseline",
+          "interval": [
+            -2321623.7522909576,
+            92655197.22263888
+          ],
+          "interval_includes_zero": true,
+          "difference": 29890954.749969974
+        },
+        {
+          "design": "time",
+          "family": "war_move_observed_traits",
+          "scope": "Descriptive player bootstrap; not independent confirmation; training-fold dependence not modeled",
+          "metric": "2025 USD three-year-equivalent contract MAE minus pooled median baseline",
+          "interval": [
+            -1869854.164622759,
+            9067957.187682573
+          ],
+          "interval_includes_zero": true,
+          "difference": 2097586.8310509506
+        }
+      ],
+      "unit": "saved differences and paired 95% intervals",
+      "source": [
+        "outputs/Model_6(completed_calculation_review)/summary.json"
+      ],
+      "check": "Copied saved intervals at their recorded precision. Checked whether each lower bound is at most zero and each upper bound is at least zero.",
+      "status": "VERIFIED",
+      "public_ok": true
+    },
+    "comparable_coverage_margin_intervals": {
+      "value": [
+        {
+          "option": "age_trait_k3_allera_full",
+          "segment": "development_pre2018",
+          "n": "22",
+          "metric": "coverage fraction minus random",
+          "interval": [
+            -0.0728825757576,
+            0.201537878788
+          ],
+          "interval_includes_zero": true,
+          "difference": 0.0698484848485
+        },
+        {
+          "option": "age_trait_k3_allera_full",
+          "segment": "holdout2018plus",
+          "n": "18",
+          "metric": "coverage fraction minus random",
+          "interval": [
+            -0.348337962963,
+            0.0751990740741
+          ],
+          "interval_includes_zero": true,
+          "difference": -0.136111111111
+        },
+        {
+          "option": "age_trait_k3_allera_inner20_80",
+          "segment": "development_pre2018",
+          "n": "22",
+          "metric": "coverage fraction minus random",
+          "interval": [
+            -0.0218825757575,
+            0.307897727273
+          ],
+          "interval_includes_zero": true,
+          "difference": 0.147121212121
+        },
+        {
+          "option": "age_trait_k3_allera_inner20_80",
+          "segment": "holdout2018plus",
+          "n": "18",
+          "metric": "coverage fraction minus random",
+          "interval": [
+            -0.275222222222,
+            0.114699074074
+          ],
+          "interval_includes_zero": true,
+          "difference": -0.0855555555556
+        },
+        {
+          "option": "age_trait_k3_era2018_full",
+          "segment": "development_pre2018",
+          "n": "22",
+          "metric": "coverage fraction minus random",
+          "interval": [
+            -0.0762196969697,
+            0.201625
+          ],
+          "interval_includes_zero": true,
+          "difference": 0.0684848484848
+        },
+        {
+          "option": "age_trait_k3_era2018_full",
+          "segment": "holdout2018plus",
+          "n": "9",
+          "metric": "coverage fraction minus random",
+          "interval": [
+            -0.251111111111,
+            0.208888888889
+          ],
+          "interval_includes_zero": true,
+          "difference": -0.00740740740733
+        },
+        {
+          "option": "age_trait_k3_era2018_inner20_80",
+          "segment": "development_pre2018",
+          "n": "22",
+          "metric": "coverage fraction minus random",
+          "interval": [
+            -0.0241287878788,
+            0.288723484848
+          ],
+          "interval_includes_zero": true,
+          "difference": 0.136212121212
+        },
+        {
+          "option": "age_trait_k3_era2018_inner20_80",
+          "segment": "holdout2018plus",
+          "n": "9",
+          "metric": "coverage fraction minus random",
+          "interval": [
+            -0.148888888889,
+            0.268888888889
+          ],
+          "interval_includes_zero": true,
+          "difference": 0.04
+        },
+        {
+          "option": "age_trait_k5_allera_full",
+          "segment": "development_pre2018",
+          "n": "16",
+          "metric": "coverage fraction minus random",
+          "interval": [
+            -0.2141875,
+            0.093546875
+          ],
+          "interval_includes_zero": true,
+          "difference": -0.0375000000001
+        },
+        {
+          "option": "age_trait_k5_allera_full",
+          "segment": "holdout2018plus",
+          "n": "18",
+          "metric": "coverage fraction minus random",
+          "interval": [
+            -0.132222222222,
+            0.109861111111
+          ],
+          "interval_includes_zero": true,
+          "difference": 0.000555555555556
+        },
+        {
+          "option": "age_trait_k5_allera_inner20_80",
+          "segment": "development_pre2018",
+          "n": "16",
+          "metric": "coverage fraction minus random",
+          "interval": [
+            -0.0654739583334,
+            0.246942708333
+          ],
+          "interval_includes_zero": true,
+          "difference": 0.0945833333333
+        },
+        {
+          "option": "age_trait_k5_allera_inner20_80",
+          "segment": "holdout2018plus",
+          "n": "18",
+          "metric": "coverage fraction minus random",
+          "interval": [
+            -0.123351851852,
+            0.19100462963
+          ],
+          "interval_includes_zero": true,
+          "difference": 0.0272222222223
+        },
+        {
+          "option": "age_trait_k5_era2018_full",
+          "segment": "development_pre2018",
+          "n": "16",
+          "metric": "coverage fraction minus random",
+          "interval": [
+            -0.211916666667,
+            0.0960416666667
+          ],
+          "interval_includes_zero": true,
+          "difference": -0.0379166666666
+        },
+        {
+          "option": "age_trait_k5_era2018_full",
+          "segment": "holdout2018plus",
+          "n": "4",
+          "metric": "coverage fraction minus random",
+          "interval": [
+            0.0,
+            0.335
+          ],
+          "interval_includes_zero": true,
+          "difference": 0.111666666667
+        },
+        {
+          "option": "age_trait_k5_era2018_inner20_80",
+          "segment": "development_pre2018",
+          "n": "16",
+          "metric": "coverage fraction minus random",
+          "interval": [
+            -0.053359375,
+            0.247296875
+          ],
+          "interval_includes_zero": true,
+          "difference": 0.0975
+        },
+        {
+          "option": "age_trait_k5_era2018_inner20_80",
+          "segment": "holdout2018plus",
+          "n": "4",
+          "metric": "coverage fraction minus random",
+          "interval": [
+            0.0,
+            0.2625
+          ],
+          "interval_includes_zero": true,
+          "difference": 0.101666666667
+        },
+        {
+          "option": "age_trait_k7_allera_full",
+          "segment": "development_pre2018",
+          "n": "11",
+          "metric": "coverage fraction minus random",
+          "interval": [
+            -0.246060606061,
+            0.0275757575757
+          ],
+          "interval_includes_zero": true,
+          "difference": -0.0684848484848
+        },
+        {
+          "option": "age_trait_k7_allera_full",
+          "segment": "holdout2018plus",
+          "n": "16",
+          "metric": "coverage fraction minus random",
+          "interval": [
+            -0.223171875,
+            0.0606354166667
+          ],
+          "interval_includes_zero": true,
+          "difference": -0.0643749999999
+        },
+        {
+          "option": "age_trait_k7_allera_inner20_80",
+          "segment": "development_pre2018",
+          "n": "11",
+          "metric": "coverage fraction minus random",
+          "interval": [
+            -0.186151515152,
+            0.313446969697
+          ],
+          "interval_includes_zero": true,
+          "difference": 0.0960606060606
+        },
+        {
+          "option": "age_trait_k7_allera_inner20_80",
+          "segment": "holdout2018plus",
+          "n": "16",
+          "metric": "coverage fraction minus random",
+          "interval": [
+            -0.291484375,
+            0.120291666667
+          ],
+          "interval_includes_zero": true,
+          "difference": -0.0791666666667
+        },
+        {
+          "option": "age_trait_k7_era2018_full",
+          "segment": "development_pre2018",
+          "n": "11",
+          "metric": "coverage fraction minus random",
+          "interval": [
+            -0.23303030303,
+            0.0324393939395
+          ],
+          "interval_includes_zero": true,
+          "difference": -0.0636363636364
+        },
+        {
+          "option": "age_trait_k7_era2018_full",
+          "segment": "holdout2018plus",
+          "n": "2",
+          "metric": "coverage fraction minus random",
+          "interval": [
+            0.0,
+            0.143333333333
+          ],
+          "interval_includes_zero": true,
+          "difference": 0.0716666666665
+        },
+        {
+          "option": "age_trait_k7_era2018_inner20_80",
+          "segment": "development_pre2018",
+          "n": "11",
+          "metric": "coverage fraction minus random",
+          "interval": [
+            -0.177598484849,
+            0.334606060606
+          ],
+          "interval_includes_zero": true,
+          "difference": 0.107272727273
+        },
+        {
+          "option": "age_trait_k7_era2018_inner20_80",
+          "segment": "holdout2018plus",
+          "n": "2",
+          "metric": "coverage fraction minus random",
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "interval_includes_zero": true,
+          "difference": 0.0
+        },
+        {
+          "option": "balanced_k3_allera_full",
+          "segment": "development_pre2018",
+          "n": "22",
+          "metric": "coverage fraction minus random",
+          "interval": [
+            -0.0750568181818,
+            0.203484848485
+          ],
+          "interval_includes_zero": true,
+          "difference": 0.0709090909091
+        },
+        {
+          "option": "balanced_k3_allera_full",
+          "segment": "holdout2018plus",
+          "n": "18",
+          "metric": "coverage fraction minus random",
+          "interval": [
+            -0.333893518518,
+            0.0770462962962
+          ],
+          "interval_includes_zero": true,
+          "difference": -0.131481481482
+        },
+        {
+          "option": "balanced_k3_allera_inner20_80",
+          "segment": "development_pre2018",
+          "n": "22",
+          "metric": "coverage fraction minus random",
+          "interval": [
+            -0.0611212121211,
+            0.258795454546
+          ],
+          "interval_includes_zero": true,
+          "difference": 0.0965151515152
+        },
+        {
+          "option": "balanced_k3_allera_inner20_80",
+          "segment": "holdout2018plus",
+          "n": "18",
+          "metric": "coverage fraction minus random",
+          "interval": [
+            -0.232425925926,
+            0.173592592593
+          ],
+          "interval_includes_zero": true,
+          "difference": -0.0327777777778
+        },
+        {
+          "option": "balanced_k3_era2018_full",
+          "segment": "development_pre2018",
+          "n": "22",
+          "metric": "coverage fraction minus random",
+          "interval": [
+            -0.0658333333334,
+            0.203488636364
+          ],
+          "interval_includes_zero": true,
+          "difference": 0.0686363636363
+        },
+        {
+          "option": "balanced_k3_era2018_full",
+          "segment": "holdout2018plus",
+          "n": "9",
+          "metric": "coverage fraction minus random",
+          "interval": [
+            0.0,
+            0.257574074074
+          ],
+          "interval_includes_zero": true,
+          "difference": 0.111481481481
+        },
+        {
+          "option": "balanced_k3_era2018_inner20_80",
+          "segment": "development_pre2018",
+          "n": "22",
+          "metric": "coverage fraction minus random",
+          "interval": [
+            -0.0678787878788,
+            0.259890151515
+          ],
+          "interval_includes_zero": true,
+          "difference": 0.0981818181819
+        },
+        {
+          "option": "balanced_k3_era2018_inner20_80",
+          "segment": "holdout2018plus",
+          "n": "9",
+          "metric": "coverage fraction minus random",
+          "interval": [
+            0.0,
+            0.372962962963
+          ],
+          "interval_includes_zero": true,
+          "difference": 0.152962962963
+        },
+        {
+          "option": "balanced_k5_allera_full",
+          "segment": "development_pre2018",
+          "n": "16",
+          "metric": "coverage fraction minus random",
+          "interval": [
+            -0.185229166667,
+            0.0906458333334
+          ],
+          "interval_includes_zero": true,
+          "difference": -0.0389583333333
+        },
+        {
+          "option": "balanced_k5_allera_full",
+          "segment": "holdout2018plus",
+          "n": "18",
+          "metric": "coverage fraction minus random",
+          "interval": [
+            -0.149125,
+            0.107439814815
+          ],
+          "interval_includes_zero": true,
+          "difference": -0.0064814814815
+        },
+        {
+          "option": "balanced_k5_allera_inner20_80",
+          "segment": "development_pre2018",
+          "n": "16",
+          "metric": "coverage fraction minus random",
+          "interval": [
+            -0.0781406250001,
+            0.264166666667
+          ],
+          "interval_includes_zero": true,
+          "difference": 0.098125
+        },
+        {
+          "option": "balanced_k5_allera_inner20_80",
+          "segment": "holdout2018plus",
+          "n": "18",
+          "metric": "coverage fraction minus random",
+          "interval": [
+            -0.0565462962964,
+            0.256851851852
+          ],
+          "interval_includes_zero": true,
+          "difference": 0.0931481481481
+        },
+        {
+          "option": "balanced_k5_era2018_full",
+          "segment": "development_pre2018",
+          "n": "16",
+          "metric": "coverage fraction minus random",
+          "interval": [
+            -0.226125,
+            0.0964895833333
+          ],
+          "interval_includes_zero": true,
+          "difference": -0.0402083333333
+        },
+        {
+          "option": "balanced_k5_era2018_full",
+          "segment": "holdout2018plus",
+          "n": "4",
+          "metric": "coverage fraction minus random",
+          "interval": [
+            0.0,
+            0.2625
+          ],
+          "interval_includes_zero": true,
+          "difference": 0.0875
+        },
+        {
+          "option": "balanced_k5_era2018_inner20_80",
+          "segment": "development_pre2018",
+          "n": "16",
+          "metric": "coverage fraction minus random",
+          "interval": [
+            -0.0581250000001,
+            0.240848958333
+          ],
+          "interval_includes_zero": true,
+          "difference": 0.100625
+        },
+        {
+          "option": "balanced_k5_era2018_inner20_80",
+          "segment": "holdout2018plus",
+          "n": "4",
+          "metric": "coverage fraction minus random",
+          "interval": [
+            0.0,
+            0.2525
+          ],
+          "interval_includes_zero": true,
+          "difference": 0.1025
+        },
+        {
+          "option": "balanced_k7_allera_full",
+          "segment": "development_pre2018",
+          "n": "11",
+          "metric": "coverage fraction minus random",
+          "interval": [
+            0.00545454545455,
+            0.0460681818183
+          ],
+          "interval_includes_zero": false,
+          "difference": 0.0245454545455
+        },
+        {
+          "option": "balanced_k7_allera_full",
+          "segment": "holdout2018plus",
+          "n": "16",
+          "metric": "coverage fraction minus random",
+          "interval": [
+            -0.241739583333,
+            0.050859375
+          ],
+          "interval_includes_zero": true,
+          "difference": -0.0670833333333
+        },
+        {
+          "option": "balanced_k7_allera_inner20_80",
+          "segment": "development_pre2018",
+          "n": "11",
+          "metric": "coverage fraction minus random",
+          "interval": [
+            -0.146204545455,
+            0.341909090909
+          ],
+          "interval_includes_zero": true,
+          "difference": 0.112727272727
+        },
+        {
+          "option": "balanced_k7_allera_inner20_80",
+          "segment": "holdout2018plus",
+          "n": "16",
+          "metric": "coverage fraction minus random",
+          "interval": [
+            -0.250041666667,
+            0.193385416667
+          ],
+          "interval_includes_zero": true,
+          "difference": -0.0185416666667
+        },
+        {
+          "option": "balanced_k7_era2018_full",
+          "segment": "development_pre2018",
+          "n": "11",
+          "metric": "coverage fraction minus random",
+          "interval": [
+            0.00665909090897,
+            0.0539469696969
+          ],
+          "interval_includes_zero": false,
+          "difference": 0.0278787878787
+        },
+        {
+          "option": "balanced_k7_era2018_full",
+          "segment": "holdout2018plus",
+          "n": "2",
+          "metric": "coverage fraction minus random",
+          "interval": [
+            0.0,
+            0.103333333333
+          ],
+          "interval_includes_zero": true,
+          "difference": 0.0516666666665
+        },
+        {
+          "option": "balanced_k7_era2018_inner20_80",
+          "segment": "development_pre2018",
+          "n": "11",
+          "metric": "coverage fraction minus random",
+          "interval": [
+            -0.163075757576,
+            0.364560606061
+          ],
+          "interval_includes_zero": true,
+          "difference": 0.115454545455
+        },
+        {
+          "option": "balanced_k7_era2018_inner20_80",
+          "segment": "holdout2018plus",
+          "n": "2",
+          "metric": "coverage fraction minus random",
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "interval_includes_zero": true,
+          "difference": 0.0
+        }
+      ],
+      "unit": "saved differences and paired 95% intervals",
+      "source": [
+        "outputs/comparable_deals_research_20261103/random_margin_uncertainty.csv"
+      ],
+      "check": "Copied saved intervals at their recorded precision. Checked whether each lower bound is at most zero and each upper bound is at least zero.",
+      "status": "VERIFIED",
+      "public_ok": true
+    },
+    "hitter_window_public_wording": {
+      "value": "For hitters, the three season window moved average precision from 0.624 to 0.630 on five transferred hitters. No paired interval was computed, so this is not evidence of a change.",
+      "unit": "approved public wording",
+      "source": [
+        "outputs/final_facts_20261130_v2/final_facts_v2.json"
+      ],
+      "source_fact_keys": [
+        "hitter_window_delta_ap",
+        "screen_evaluation_transfer_samples"
+      ],
+      "check": "Matched the saved before and after AP and batting sample size to the owner-specified display wording. No paired interval was calculated.",
+      "status": "VERIFIED",
+      "public_ok": true,
+      "public_wording": "For hitters, the three season window moved average precision from 0.624 to 0.630 on five transferred hitters. No paired interval was computed, so this is not evidence of a change."
+    },
+    "project_period": {
+      "value": "July to November 2026",
+      "unit": "project metadata",
+      "source": "owner statement, 2026-11-30",
+      "check": "Copied from the owner-approved project metadata.",
+      "status": "OWNER_ATTESTED",
+      "public_ok": true,
+      "classification": "METADATA"
+    },
+    "project_type": {
+      "value": "Independent student project. Not affiliated with any club or agency.",
+      "unit": "project metadata",
+      "source": "owner statement, 2026-11-30",
+      "check": "Copied from the owner-approved project metadata.",
+      "status": "OWNER_ATTESTED",
+      "public_ok": true,
+      "classification": "METADATA"
+    },
+    "author_line": {
+      "value": "Dowon Kim, Statistics and Data Science, UCLA",
+      "unit": "project metadata",
+      "source": "owner statement, 2026-11-30",
+      "check": "Copied from the owner-approved project metadata.",
+      "status": "OWNER_ATTESTED",
+      "public_ok": true,
+      "classification": "METADATA"
+    },
+    "release_label_prior": {
+      "value": "v14",
+      "unit": "project metadata",
+      "source": "owner statement, 2026-11-30",
+      "check": "Copied from the owner-approved project metadata.",
+      "status": "OWNER_ATTESTED",
+      "public_ok": true,
+      "classification": "METADATA"
+    },
+    "final_version_label": {
+      "value": "Final version",
+      "unit": "project metadata",
+      "source": "owner statement, 2026-11-30",
+      "check": "Copied from the owner-approved project metadata.",
+      "status": "OWNER_ATTESTED",
+      "public_ok": true,
+      "classification": "METADATA"
+    },
+    "final_release_date": {
+      "value": "2026-11-30",
+      "unit": "project metadata",
+      "source": "owner statement, 2026-11-30",
+      "check": "Owner-approved project metadata. Deployment date is recorded when production succeeds.",
+      "status": "OWNER_ATTESTED",
+      "public_ok": true,
+      "classification": "METADATA"
+    },
+    "future_work_wording": {
+      "value": "Pricing questions are more answerable in the domestic MLB free agent market, which has far more contracts than the Asian posting market.",
+      "unit": "project metadata",
+      "source": "owner statement, 2026-11-30",
+      "check": "Copied from the owner-approved project metadata.",
+      "status": "OWNER_ATTESTED",
+      "public_ok": true,
+      "classification": "METADATA"
+    },
+    "murakami_mlb_signing": {
+      "value": {
+        "team": "Chicago White Sox",
+        "offseason": "2025-26",
+        "years": 2,
+        "amount_usd": 34000000
+      },
+      "source": [
+        "https://www.cbsnews.com/amp/chicago/news/japanese-slugger-munetaka-murakami-white-sox",
+        "https://www.mlb.com/news/munetaka-murakami-white-sox-mark-feinsand"
+      ],
+      "status": "EXTERNAL",
+      "public_ok": true,
+      "check": "Verified via MLB.com and the CBS Chicago canonical page; the supplied AMP route was unavailable in the source check.",
+      "display_rule": "Never present as model validation or a correct prediction; the board was built after these signings.",
+      "classification": "EXTERNAL",
+      "unit": "historical signed contract",
+      "corroboration_urls": [
+        "https://www.cbsnews.com/chicago/news/japanese-slugger-munetaka-murakami-white-sox/"
+      ]
+    },
+    "okamoto_mlb_signing": {
+      "value": {
+        "team": "Toronto Blue Jays",
+        "offseason": "2025-26",
+        "years": 4,
+        "amount_usd": 60000000
+      },
+      "source": [
+        "https://www.tsn.ca/mlb/article/report-japanese-3b-okamoto-blue-jays-agree-on-deal-n1-47491589/"
+      ],
+      "status": "EXTERNAL",
+      "public_ok": true,
+      "check": "The supplied TSN route was not fetchable. The team-site coverage on MLB.com and JapanBall independently corroborated the terms.",
+      "display_rule": "Never present as model validation or a correct prediction; the board was built after these signings.",
+      "classification": "EXTERNAL",
+      "unit": "historical signed contract",
+      "corroboration_urls": [
+        "https://www.mlb.com/bluejays/news/kazuma-okamoto-blue-jays-deal",
+        "https://japanball.com/japanese-baseball-news/npb-newsletter/murakami-imai-okamoto-sign-mlb-deals/"
+      ]
+    },
+    "murakami_contract_vs_projection": {
+      "value": {
+        "early_offseason_projection_usd_floor": 100000000,
+        "wording": "The contract was well below the $100M-plus projections floated early in that offseason."
+      },
+      "source": [
+        "https://japanball.com/japanese-baseball-news/npb-newsletter/murakami-imai-okamoto-sign-mlb-deals/"
+      ],
+      "status": "EXTERNAL",
+      "public_ok": true,
+      "check": "JapanBall reported the early public estimates and distinguished them from the signed contract. These were not project projections.",
+      "display_rule": "Never present as model validation or a correct prediction; the board was built after these signings.",
+      "classification": "EXTERNAL",
+      "unit": "external projections compared with signed contract"
+    },
+    "practitioner_feedback_approved_wording": {
+      "value": "Practitioners who evaluate players for a living asked about age weighting, a multi-season window, handling older players and the role of baserunning.",
+      "public_wording": "Practitioners who evaluate players for a living asked about age weighting, a multi-season window, handling older players and the role of baserunning.",
+      "source": "owner statement, 2026-11-30",
+      "status": "OWNER_ATTESTED",
+      "public_ok": true,
+      "classification": "METADATA",
+      "unit": "project metadata",
+      "check": "Owner approved the exact public wording previously recorded for review."
+    },
+    "posting_fee_tiers": {
+      "value": {
+        "guarantee_tiers": [
+          {
+            "portion": "first",
+            "usd": 25000000,
+            "percent": 20
+          },
+          {
+            "portion": "next",
+            "usd": 25000000,
+            "percent": 17.5
+          },
+          {
+            "portion": "above",
+            "usd": 50000000,
+            "percent": 15
+          }
+        ],
+        "introduced_offseason": "2018-19"
+      },
+      "status": "EXTERNAL",
+      "public_ok": true,
+      "source": "https://www.mlb.com/glossary/transactions/japanese-posting-system",
+      "paper_sentence": "Under the rules in force since 2018, an MLB club that signs a posted NPB player pays the Japanese club 20% of the first $25 million guaranteed, 17.5% of the next $25 million and 15% above $50 million, and any MLB club may negotiate during the window (MLB.com, n.d.-a).",
+      "check": "The official glossary lists the marginal rates and the 2018-19 implementation. The KBO glossary independently confirms the same Major League guarantee tiers."
+    },
+    "kbo_posting_window": {
+      "value": {
+        "days": 30
+      },
+      "status": "EXTERNAL",
+      "public_ok": true,
+      "source": "https://www.mlb.com/glossary/transactions/korean-posting-system",
+      "paper_sentence": "KBO players move under the same fee tiers with a 30-day window (MLB.com, n.d.-b).",
+      "check": "The official glossary specifies a 30-day period for negotiations after posting."
+    },
+    "bonus_pool_rule": {
+      "value": {
+        "minimum_age_for_exemption": 25,
+        "minimum_recognized_foreign_professional_seasons_for_exemption": 6
+      },
+      "status": "EXTERNAL",
+      "public_ok": true,
+      "source": "https://www.mlb.com/glossary/transactions/japanese-posting-system",
+      "paper_sentence": "Players under 25, or with fewer than six seasons in a foreign professional league, are held to international bonus pool limits (MLB.com, n.d.-a), so their signing amounts are set largely by rule.",
+      "check": "MLB specifies both requirements for exemption from the bonus pool. Only professional seasons in a league recognized by MLB count.",
+      "display_rule": "State the MLB-recognition qualification when giving the eligibility rule."
+    },
+    "mlbtr_projection_murakami": {
+      "value": {
+        "years": 8,
+        "amount_usd": 180000000,
+        "published": "2025-11-06"
+      },
+      "status": "EXTERNAL",
+      "public_ok": true,
+      "source": "https://www.mlbtraderumors.com/2025/11/2025-26-top-50-mlb-free-agents-with-predictions.html",
+      "paper_sentence": "MLB Trade Rumors projected 8 years and $180 million for Murakami, who signed for 2 years and $34 million, and 4 years and $64 million for Okamoto, who signed for 4 years and $60 million (Adams et al., 2025; MLB.com, 2025, 2026).",
+      "check": "Opened the publisher article directly; checked the publication date and original Murakami forecast.",
+      "display_rule": "Public offseason forecast. It does not establish a signed amount or validate the model."
+    },
+    "mlbtr_projection_okamoto": {
+      "value": {
+        "years": 4,
+        "amount_usd": 64000000,
+        "published": "2025-11-06"
+      },
+      "status": "EXTERNAL",
+      "public_ok": true,
+      "source": "https://www.mlbtraderumors.com/2025/11/2025-26-top-50-mlb-free-agents-with-predictions.html",
+      "paper_sentence": "MLB Trade Rumors projected 8 years and $180 million for Murakami, who signed for 2 years and $34 million, and 4 years and $64 million for Okamoto, who signed for 4 years and $60 million (Adams et al., 2025; MLB.com, 2025, 2026).",
+      "check": "Opened the publisher article directly; checked the publication date and original Okamoto forecast.",
+      "display_rule": "Public offseason forecast. It does not establish a signed amount or validate the model."
+    },
+    "aging_peak_dropout_imputation": {
+      "value": {
+        "without_dropout_imputation": 30,
+        "with_dropout_imputation": 26,
+        "statistic": "MLB OPS"
+      },
+      "status": "EXTERNAL",
+      "public_ok": true,
+      "source": "https://arxiv.org/abs/2210.02383",
+      "paper_sentence": "The estimate depends on how a study treats players who leave the league; imputing their missing seasons moves the peak from 30 to 26 (Nguyen & Matthews, 2022).",
+      "check": "The original study gives both ages in the text accompanying Figure 4 for MLB OPS. See https://arxiv.org/html/2210.02383.",
+      "display_rule": "These ages apply only to the study's MLB OPS estimates.",
+      "additional_paper_sentences": [
+        "The fitted peak at age 26 lies at the early end of published estimates and matches the dropout-corrected estimate of Nguyen and Matthews (2022)."
+      ]
+    },
+    "marcel_weights": {
+      "value": {
+        "newest_to_oldest": [
+          5,
+          4,
+          3
+        ]
+      },
+      "status": "EXTERNAL",
+      "public_ok": true,
+      "source": "https://tangotiger.net/archives/stud0346.shtml",
+      "paper_sentence": "Marcel weights the last three seasons 5/4/3 and regresses each player toward the league mean (Tango, 2004), and Efron and Morris (1975) showed that shrinking early-season batting averages toward the group mean sharply reduces prediction error.",
+      "check": "The creator's March 2004 description verifies the batting weights and separate league-mean regression.",
+      "display_rule": "These historic batting projection weights do not validate the board's window.",
+      "additional_paper_sentences": [
+        "These weights lean slightly more on the latest season than Marcel's 5/4/3 scheme (Tango, 2004)."
+      ]
+    }
+  },
+  "public_gate_passed": false,
+  "verification_complete": false
+}

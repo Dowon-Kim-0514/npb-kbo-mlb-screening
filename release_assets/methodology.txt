@@ -1,0 +1,12 @@
+Acquisition board release — November 3, 2026
+
+Data through 2025 season. All 707 candidates remain on the board; 48 meet the existing recommendation rules.
+
+- EVIDENCE — MLB player fixed effects replace the hand-set age factors. Estimated production peaks at age 26. The age-only comparison resolved 81 of 83 previously flagged pairs.
+- EVIDENCE — Screening and contract inputs are independent. The unchanged contract inputs match byte for byte; a deliberate contamination test detected a difference.
+- POLICY — Only the hitter acquisition screen penalizes running below the comparison-group median and gives no credit above it. Approved November 3. Five held-out transferred hitters did not establish a predictive gain.
+- POLICY — Both roles use three calendar seasons. Recency weights are 43.24%, 32.43%, and 24.32% before playing-time weighting; short histories shrink toward their group mean. In the window-only comparison, three-year performance inversions fell from 12.48% to 10.25%. Pitching average precision fell from 0.709 to 0.665: -0.045 (paired 95% bootstrap interval -0.178 to +0.071; 11 transferred pitchers and 110 current controls). The interval includes zero. This repeatedly viewed evaluation was not used to decide inclusion.
+- POLICY — Every player displays “Not enough evidence to price.” Contract estimates are withheld.
+- POLICY — Remaining career length is not built. Reliable MLB ages start in 2015 and many careers are unfinished. A per-season production rate does not tell us how many seasons remain.
+
+Projected WAR is cumulative over the first three MLB seasons and rounded to one decimal; errors can span several WAR. Direct raw-stat entry remains pending. Historical transfer similarity does not measure posting eligibility, club willingness or player intent.
