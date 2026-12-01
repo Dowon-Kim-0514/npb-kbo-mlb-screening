@@ -7,6 +7,8 @@
 [![Live board](https://img.shields.io/badge/live-screening%20board-black)](https://asia-mlb-scouting-report.bonny-joy-3923.chatgpt.site/)
 [![Paper](https://img.shields.io/badge/paper-12%20pages-black)](docs/final_paper.pdf)
 [![Rights](https://img.shields.io/badge/rights-all%20rights%20reserved-black)](#data-rights-and-acknowledgments)
+[![checks](https://github.com/Dowon-Kim-0514/npb-kbo-mlb-screening/actions/workflows/checks.yml/badge.svg)](https://github.com/Dowon-Kim-0514/npb-kbo-mlb-screening/actions/workflows/checks.yml)
+[![Version](https://img.shields.io/badge/version-1.0.0-black)](#status)
 
 An independent research project on players in Japan's Nippon Professional Baseball (NPB) and Korea's KBO League. It set out to answer two questions an MLB club faces with these players: whose domestic record justifies a closer look, and what his first MLB contract will cost. The first question produced a working screening board of 707 candidates. The second did not produce a number worth publishing, and the repository documents why in the same detail as what worked.
 
@@ -21,6 +23,7 @@ An independent research project on players in Japan's Nippon Professional Baseba
 | [Research summary](docs/summary.pdf) | 2 pages |
 | [Poster](docs/poster.pdf) ([PNG](docs/poster.png)) | 1 page |
 | [Research log](docs/RESEARCH_LOG.md) | How the project changed from July to November 2026 |
+| [Data dictionary](docs/DATA_DICTIONARY.md) | Every input column the release builder reads |
 
 ## Contents
 
@@ -35,10 +38,15 @@ An independent research project on players in Japan's Nippon Professional Baseba
 9. [Defects found and fixed](#defects-found-and-fixed)
 10. [Working with practitioner feedback](#working-with-practitioner-feedback)
 11. [Limitations](#limitations)
-12. [Reproducing the v14 board](#reproducing-the-v14-board)
-13. [Repository structure](#repository-structure)
-14. [Citation](#citation)
-15. [Data, rights and acknowledgments](#data-rights-and-acknowledgments)
+12. [Practical takeaways](#practical-takeaways)
+13. [Pipeline](#pipeline)
+14. [Try it without the data](#try-it-without-the-data)
+15. [Reproducing the v14 board](#reproducing-the-v14-board)
+16. [Methods and tools](#methods-and-tools)
+17. [Repository structure](#repository-structure)
+18. [Data availability](#data-availability)
+19. [Citation](#citation)
+20. [Data, rights and acknowledgments](#data-rights-and-acknowledgments)
 
 ## At a glance
 
@@ -51,7 +59,7 @@ An independent research project on players in Japan's Nippon Professional Baseba
 The most useful finding is a method one. Several results that looked like improvements on one slice of the data failed a later, stricter test, so every component on the board carries a label saying whether a test supports it.
 
 <a id="status"></a>
-**Status.** Final and frozen in November 2026, with data through the 2025 season. No further updates are planned.
+This is version 1.0.0, final and frozen in November 2026, with data through the 2025 season. No further updates are planned.
 
 ## Why this is hard
 
@@ -258,6 +266,52 @@ Practitioners who evaluate players for a living reviewed earlier versions of the
 
 The natural next question is pricing in the domestic MLB free agent market, which has far more contracts than the Asian posting market.
 
+## Practical takeaways
+
+For anyone evaluating NPB or KBO players with public data, the project points to four working rules.
+
+1. Use a screen like this one as a review queue. It ranks candidates consistently and explains each rank, but it has not been shown to predict transfers, and it says nothing about price.
+2. Treat any first-contract estimate built from a few dozen past signings as unreliable until it beats a constant median on later signings. None of the approaches here did that well enough to display.
+3. Correct age effects with a curve fitted on MLB players. Replacing hand-set age penalties resolved 81 of the 83 selected inversions examined here.
+4. Label every rule as tested or chosen. When the data cannot separate two rules, as with baserunning here, the choice belongs to the people using the board, and the label should say so.
+
+## Pipeline
+
+The research ran in this order. Each step lives in its own folder with a README; only the last step was re-executed for the final check.
+
+| Step | What it does | Code |
+| --- | --- | --- |
+| 1 | Inventory the source files and integrate NPB, KBO and MLB player seasons | [`workspace/pipeline`](workspace/pipeline) (`inventory_sources.py`, `stage1_integration.py`) |
+| 2 | Rank each league season into domestic tiers | [`workspace/pipeline`](workspace/pipeline) (`stage2_tiering.py`) |
+| 3 | Map confirmed transfers from NPB and KBO to MLB | [`workspace/transition_work`](workspace/transition_work) (`build_transition_mapping.py`) |
+| 4 | Patch NPB ages and assemble first-contract records | [`workspace/scripts`](workspace/scripts) |
+| 5 | Build, audit and recheck the translation and acquisition models | [`workspace/workbook_work`](workspace/workbook_work) |
+| 6 | Research stages from October and November (age curve, window, inversion test, baserunning, comparable deals) | [`workspace/outputs`](workspace/outputs) |
+| 7 | Package the v14 board | [`workspace/release_20261103`](workspace/release_20261103), verified by [`rebuild_v14.py`](rebuild_v14.py) |
+
+## Try it without the data
+
+The licensed data cannot be shared, so the screening logic is also packaged in [`screening/`](screening) and runs on invented players. The formula, league factors and review rules are the ones in the release builder, and a test fails if they drift apart.
+
+```sh
+python -m pip install -r requirements-dev.txt
+python demo.py          # synthetic board, 60 invented candidates
+python -m pytest        # 23 tests: formula, ranking, review rules, docs
+```
+
+```
+Synthetic board: 60 invented candidates (seed 7)
+
+ rank                 name league  age  domestic  trait  score         status
+    1 Synthetic player 027    NPB 28.9      79.0   95.1   77.4      Watchlist
+    2 Synthetic player 005    NPB 26.1      87.8   50.0   73.5      Watchlist
+    3 Synthetic player 039    NPB  NaN      89.8   22.7   65.7 Age unverified
+    4 Synthetic player 046    NPB 33.6      67.5   86.5   64.6 Prospect watch
+    5 Synthetic player 060    NPB 31.0      90.0   34.1   62.4      Watchlist
+```
+
+Every name and number in the demo is random. The demo uses a placeholder age curve, so its scores say nothing about real players and do not match the paper.
+
 ## Reproducing the v14 board
 
 The release entry point rebuilds the archived v14 board from frozen processed inputs and checks every output file against the archived SHA-256 digests. The data are not included, so a rebuild needs your own authorized copy of the processed inputs.
@@ -269,6 +323,15 @@ SCREENING_PROCESSED_INPUTS=../authorized-processed-inputs python rebuild_v14.py 
 ```
 
 The check covers release packaging from processed inputs. It does not recreate provider exports or rerun upstream training. Details are in [REPRODUCIBILITY.md](REPRODUCIBILITY.md).
+
+## Methods and tools
+
+| Area | Used here |
+| --- | --- |
+| Language and libraries | Python 3.12, pandas, NumPy; Node.js for archive serialization |
+| Statistical methods | Player fixed-effects aging curve, recency-weighted windows with shrinkage, time-ordered validation, the one standard error rule, paired bootstrap intervals, average precision, conformal prediction intervals, nearest-neighbor comparables against random baselines |
+| Verification | Frozen fact register, SHA-256 rebuild check, negative control for input separation, pytest, GitHub Actions |
+| Outputs | Static website, 12-page paper, 2-page summary, poster |
 
 ## Repository structure
 
@@ -283,10 +346,14 @@ npb-kbo-mlb-screening/
 │   ├── summary.pdf            research summary, 2 pages
 │   ├── poster.pdf, poster.png one-page poster
 │   ├── RESEARCH_LOG.md        stage-by-stage history of the project
+│   ├── DATA_DICTIONARY.md     input columns used by the release builder
 │   └── figures/               figures used in this README
 ├── facts/
 │   ├── final_facts_v3e.json   frozen register behind every published number
 │   └── README.md              status definitions
+├── screening/                 packaged screen formula and review rules, plus synthetic data
+├── demo.py                    runs the screen on invented players
+├── tests/                     pytest suite (formula, rules, docs)
 ├── rebuild_v14.py             release entry point
 ├── rebuild_archive.mjs        archive serializer used by the entry point
 ├── repro_config.py, config.json  input locations
@@ -299,6 +366,10 @@ npb-kbo-mlb-screening/
 ```
 
 Every number in the paper, summary, poster and this README traces to an entry in [`facts/final_facts_v3e.json`](facts/final_facts_v3e.json).
+
+## Data availability
+
+The analysis uses player statistics from 1point02.jp under a permission limited to non commercial research, plus contract records that carry their own terms. Neither the raw data nor the player-level processed inputs can be redistributed, so none are included here or in the repository history. Researchers can request access from the provider directly. [DATA.md](DATA.md) lists the sources, [docs/DATA_DICTIONARY.md](docs/DATA_DICTIONARY.md) describes every column the release builder needs, and the synthetic generator produces a table with the screen columns for testing. The public website shows derived scores and ranks only.
 
 ## Citation
 
