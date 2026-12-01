@@ -1,6 +1,6 @@
 # aging_curve_research_20261002
 
-Research date: 2026-10-02. Snapshot synchronized2026-11-13.
+Research date: 2026-10-02. Snapshot synchronized 2026-11-13.
 
 Compare delta and player fixed-effect age curves by league/role.
 

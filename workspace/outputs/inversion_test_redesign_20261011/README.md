@@ -1,6 +1,6 @@
 # inversion_test_redesign_20261011
 
-Research date: 2026-10-11. Snapshot synchronized2026-11-13.
+Research date: 2026-10-11. Snapshot synchronized 2026-11-13.
 
 Rebuild a score-independent pair universe and distinguish external from internal criteria.
 

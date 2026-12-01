@@ -1,6 +1,6 @@
 # baserunning_separation_20261013
 
-Research date: 2026-10-13. Snapshot synchronized2026-11-13.
+Research date: 2026-10-13. Snapshot synchronized 2026-11-13.
 
 Isolate contract inputs and test four running treatments under two temporal windows.
 

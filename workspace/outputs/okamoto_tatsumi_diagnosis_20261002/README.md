@@ -1,6 +1,6 @@
 # okamoto_tatsumi_diagnosis_20261002
 
-Research date: 2026-10-02. Snapshot synchronized2026-11-13.
+Research date: 2026-10-02. Snapshot synchronized 2026-11-13.
 
 Decompose age-driven score inversions and compare raw performance with percentile scores.
 

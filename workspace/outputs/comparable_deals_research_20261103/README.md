@@ -1,6 +1,6 @@
 # comparable_deals_research_20261103
 
-Research date: 2026-11-03. Snapshot synchronized2026-11-13.
+Research date: 2026-11-03. Snapshot synchronized 2026-11-13.
 
 Test reference-deal ranges and bands using only strictly earlier Asian-transfer signings.
 

@@ -1,6 +1,6 @@
 # split_acquisition_contract_research_20261005
 
-Research date: 2026-10-05. Snapshot synchronized2026-11-13.
+Research date: 2026-10-05. Snapshot synchronized 2026-11-13.
 
 Separate acquisition screening from conditional guarantee modeling and audit time splits.
 

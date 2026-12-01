@@ -1,6 +1,6 @@
 # category_weighting_research_20261003
 
-Research date: 2026-10-03. Snapshot synchronized2026-11-13.
+Research date: 2026-10-03. Snapshot synchronized 2026-11-13.
 
 Compare category weighting alternatives against transfer separation and contract outcomes.
 
